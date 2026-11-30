@@ -1,0 +1,1176 @@
+
+Go to file
+t
+T
+assets
+GHOST_TEAM_index.html
+README.md
+README.txt
+SECURITY.md
+admin.html
+db.js
+favicon.svg
+firebase-bridge.js
+firestore.rules
+index-csp-and-script-snippet.txt
+index-new.html
+index.html
+join.html
+kali-ghost-team
+/index-new.html
+hsynanwrmhmdalyas-boop
+hsynanwrmhmdalyas-boop
+تحديث واجهة وخلفية GHOST TEAM
+38a4fd4
+ · 
+25 minutes ago
+kali-ghost-team
+/index-new.html
+
+Code
+
+Blame
+1107 lines (1049 loc) · 154 KB
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080510">
+<title>GHOST TEAM | تيم الشبح</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#07050d;--panel:#100b1b;--panel2:#151022;--purple:#a900ff;--violet:#7100ff;--pink:#e13cff;--green:#27ff70;--muted:#aaa1bc;--line:rgba(190,85,255,.28);--glow:0 0 22px rgba(171,0,255,.25)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 22%,rgba(115,0,210,.34) 0,transparent 34%),radial-gradient(ellipse at 78% 18%,rgba(30,0,65,.42) 0,transparent 32%),radial-gradient(ellipse at 92% 65%,rgba(0,105,50,.16) 0,transparent 24%),linear-gradient(180deg,#080510,#05040a 72%,#090510);color:#fff;font-family:'Cairo',sans-serif;min-height:100vh}
+button,input{font:inherit}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:rgba(5,4,10,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#250044,#080510);border:1px solid #a900ff;box-shadow:var(--glow);font-size:30px}.brand h1{font-size:22px;line-height:1.1;margin:0;font-weight:900}.brand small{display:block;color:#d34bff;font-size:12px;letter-spacing:2px;direction:ltr;text-align:right}
+nav{display:flex;align-items:center;gap:8px}nav a{color:#c9c2d6;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:700;transition:.2s}nav a:hover,nav a.active{color:#fff;background:rgba(155,0,255,.17);box-shadow:inset 0 -2px var(--purple)}
+.actions{display:flex;gap:9px}.btn{border:1px solid var(--purple);color:#fff;background:linear-gradient(120deg,#6f00c8,#a900ff);padding:10px 17px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:var(--glow)}.btn.outline{background:transparent;border-color:#51416a;box-shadow:none}.menu{display:none;background:transparent;color:#fff;border:0;font-size:25px}
+.hero{max-width:1500px;margin:16px auto 14px;padding:24px 2.5%;display:grid;grid-template-columns:1.12fr 1fr .78fr;gap:20px;align-items:center;min-height:390px;position:relative;overflow:hidden;border:1px solid rgba(175,52,255,.3);border-radius:18px;background:radial-gradient(ellipse at 20% 50%,rgba(120,0,220,.35),transparent 42%),radial-gradient(ellipse at 82% 20%,rgba(40,0,80,.32),transparent 40%),linear-gradient(105deg,rgba(15,5,27,.98),rgba(5,4,10,.94) 58%,rgba(7,18,14,.92));box-shadow:var(--glow)}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(157,0,255,.25),transparent 68%);left:12%;top:-90px;pointer-events:none}.hero-copy,.hero-art,.login{position:relative;z-index:1}.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:1px}.hero h2{font-size:clamp(34px,5vw,60px);line-height:1.1;margin:12px 0 8px;font-weight:900}.hero h2 span{display:block;color:#bd39ff;direction:ltr;text-align:right;text-shadow:0 0 24px #8500ff}.hero-copy p{color:#c9c0d5;line-height:1.9;margin:12px 0 22px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-art{display:flex;justify-content:center;align-items:center;min-height:250px}.ghost{width:230px;height:275px;position:relative;filter:drop-shadow(0 0 28px rgba(165,0,255,.65));display:flex;align-items:center;justify-content:center}.ghost .hood{width:190px;height:208px;border-radius:90px 90px 42px 42px;background:linear-gradient(140deg,#302044,#08060d 65%);border:2px solid #8b20d5;clip-path:polygon(50% 0,90% 20%,100% 75%,82% 100%,18% 100%,0 75%,10% 20%);position:absolute;top:15px}.ghost .face{position:absolute;top:91px;width:108px;height:80px;border-radius:40% 40% 48% 48%;background:#090711;border:1px solid #63218d;display:flex;justify-content:center;gap:24px;padding-top:22px}.eye{width:17px;height:9px;background:#d64bff;border-radius:100%;box-shadow:0 0 16px #e13cff;transform:rotate(-15deg)}.ghost .body{position:absolute;bottom:0;width:230px;height:110px;background:linear-gradient(120deg,#251239,#09070e);border:1px solid #6b1b9e;border-radius:90px 90px 25px 25px;z-index:-1}.orbit{position:absolute;width:250px;height:250px;border:1px solid rgba(198,74,255,.28);border-radius:50%;box-shadow:0 0 45px rgba(137,0,255,.12) inset}.orbit:after{content:"✦";position:absolute;right:25px;top:22px;color:#c53aff;font-size:26px}
+.login{background:rgba(5,5,12,.84);border:1px solid #a900ff;border-radius:20px;padding:19px;box-shadow:0 0 25px rgba(169,0,255,.2)}.login h3{margin:0 0 14px;text-align:center;font-size:19px}.field{width:100%;background:#0c0a13;border:1px solid #403052;color:#fff;padding:12px 13px;border-radius:10px;margin:6px 0;outline:none}.field:focus{border-color:#b82cff;box-shadow:0 0 0 3px rgba(169,0,255,.12)}.login .btn{width:100%;margin-top:8px}.login .hint{text-align:center;color:#a99bb9;font-size:12px;margin-top:10px}
+.features{max-width:1280px;margin:18px auto;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0 4%}.feature{background:linear-gradient(145deg,rgba(23,15,37,.96),rgba(8,7,14,.96));border:1px solid var(--line);border-radius:16px;padding:17px 12px;text-align:center}.feature.support-link{display:block;color:#fff;text-decoration:none;transition:.2s}.feature.support-link:hover{transform:translateY(-4px);border-color:#d34bff;box-shadow:0 0 24px rgba(169,0,255,.32)}.feature .ico{font-size:25px;color:var(--green);text-shadow:0 0 14px currentColor}.feature:nth-child(even) .ico{color:#ce3bff}.feature b{display:block;margin-top:4px}.feature small{color:var(--muted)}
+.support-section{max-width:1100px;margin:20px auto;padding:0 4%;scroll-margin-top:95px}.support-card{border:1px solid rgba(190,85,255,.42);border-radius:18px;padding:20px;background:radial-gradient(ellipse at 10% 20%,rgba(112,0,190,.24),transparent 48%),linear-gradient(135deg,#171027,#090710);box-shadow:var(--glow)}.support-card h3{margin:0 0 8px}.support-card p{color:#ded5e9;line-height:2;margin:8px 0}.support-tip{border-right:3px solid #bd39ff;padding:10px 14px;background:rgba(169,0,255,.09);border-radius:10px;margin:12px 0}.support-section .btn{margin-top:8px}.quick-icons{max-width:1200px;margin:20px auto;padding:0 4%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.quick-icon{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(33,12,52,.96),rgba(8,7,14,.98));color:#fff;text-decoration:none;box-shadow:var(--glow);transition:.2s}.quick-icon:hover{transform:translateY(-3px);border-color:#c34bff}.quick-icon .symbol{width:58px;height:58px;flex:0 0 58px;border-radius:17px;display:grid;place-items:center;font-size:29px;background:rgba(169,0,255,.16);border:1px solid #8f26c7;box-shadow:0 0 18px rgba(169,0,255,.22)}.quick-icon b{display:block;font-size:16px}.quick-icon small{color:var(--muted)}
+/* Messenger-style member chat */
+.messenger{display:grid;grid-template-columns: minmax(145px,.78fr) minmax(0,1.6fr);min-height:390px;background:#090711}
+.chat-people{border-left:1px solid #352346;padding:10px;display:flex;flex-direction:column;gap:6px;background:#100b1b}
+.chat-search input{width:100%;background:#090711;border:1px solid #403052;color:#fff;border-radius:10px;padding:9px;font:inherit;outline:none}
+.chat-person{width:100%;display:flex;align-items:center;gap:8px;text-align:right;background:transparent;border:0;border-radius:11px;color:#fff;padding:9px 6px;cursor:pointer;font:inherit}
+.chat-person:hover,.chat-person.active{background:#28123b}.chat-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4d0877,#0c0914);border:1px solid #bd38ff;font-size:19px}
+.chat-person-info{display:flex;flex-direction:column;min-width:0;flex:1}.chat-person-info b{font-size:12px}.chat-person-info small{font-size:10px;color:#aaa1bc}.online-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#27ff70;box-shadow:0 0 8px #27ff70}.offline-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#777}.chat-person-info small .status-online{color:#42ff91}.chat-person-info small .status-offline{color:#aaa1bc}.typing-now{color:#dca6ff!important;font-style:italic}
+.chat-window{display:flex;flex-direction:column;min-width:0;min-height:390px}.chat-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #352346;background:#100b1b}.chat-head b{display:block;font-size:13px}.chat-head small{font-size:10px;color:#27ff70}.chat-messages{flex:1;min-height:260px;max-height:340px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:radial-gradient(ellipse at 50% 100%,rgba(112,0,190,.12),transparent 65%)}
+.chat-bubble{max-width:82%;padding:9px 12px;border-radius:14px;background:#21172e;border:1px solid #49315d;color:#f2eafa;font-size:13px;line-height:1.7;overflow-wrap:anywhere;align-self:flex-start}.chat-bubble.mine{align-self:flex-end;background:linear-gradient(135deg,#5d1591,#7815ad);border-color:#a43bdb}.chat-bubble small{display:block;text-align:left;color:#d5c2e5;font-size:9px;margin-top:3px}.chat-compose{display:flex;gap:8px;padding:10px;border-top:1px solid #352346;background:#100b1b}.chat-compose input{flex:1;min-width:0;background:#090711;border:1px solid #49315d;color:#fff;border-radius:22px;padding:10px 14px;font:inherit;outline:none}.chat-compose input:focus{border-color:#b82cff}.chat-compose .btn{padding:8px 13px;border-radius:22px;white-space:nowrap}.chat-note{margin:0;padding:9px 13px;color:#aaa1bc;font-size:10px;line-height:1.7;border-top:1px solid #352346}
+
+.feature-hub{max-width:1280px;margin:22px auto;padding:0 4%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;scroll-margin-top:95px}.hub-card{background:linear-gradient(145deg,#171027,#090710);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--glow);scroll-margin-top:95px}.hub-card h3{margin:0 0 8px}.hub-card p,.hub-card li{color:#d7cde3;line-height:1.8;font-size:13px}.hub-card ul{padding-right:20px}.hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hub-actions button{font:inherit}.hub-stat{display:inline-block;background:#0b0912;border:1px solid #49315d;border-radius:10px;padding:8px 12px;margin:4px;color:#e9d5ff}.hub-card input,.hub-card select{background:#0c0a13;border:1px solid #49315d;color:white;border-radius:9px;padding:9px;font:inherit;max-width:100%}.hub-list{padding:0;margin:10px 0;list-style:none}.hub-list li{padding:8px;border-bottom:1px solid #ffffff12}.quiz-option{display:block;width:100%;text-align:right;margin:7px 0;padding:9px 12px;background:#0b0912;border:1px solid #49315d;border-radius:10px;color:#fff;cursor:pointer}.quiz-option:hover{border-color:#c34bff}.notification-item{padding:9px;border-radius:10px;background:#0b0912;margin:7px 0;color:#e8ddf2;border:1px solid #352346}.notification-item.is-read{border-color:#28202f;color:#aaa1bc}.community-box{max-width:1280px;margin:18px auto 28px;padding:0 4%;display:grid;grid-template-columns:1fr 1fr;gap:15px}.community-box .panel{padding-bottom:14px}.community-form{padding:14px}.community-form textarea{width:100%;min-height:100px;resize:vertical;background:#0c0a13;border:1px solid #403052;color:#fff;padding:12px;border-radius:12px;font:inherit;outline:none}.community-form textarea:focus{border-color:#b82cff;box-shadow:0 0 0 3px rgba(169,0,255,.12)}.community-form .btn{margin-top:10px}.community-list{padding:0 14px}.community-entry{padding:12px;margin-top:9px;background:#0b0912;border:1px solid #352346;border-radius:12px}.community-entry p{margin:7px 0;color:#ded5e9;line-height:1.8;overflow-wrap:anywhere}.community-entry small{color:var(--muted)}.content{max-width:1280px;margin:18px auto 30px;padding:0 4%;display:grid;grid-template-columns:1fr 1.4fr .9fr;gap:15px}.panel{background:linear-gradient(145deg,rgba(17,12,27,.97),rgba(7,6,12,.98));border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.22)}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid rgba(255,255,255,.07)}.panel-head h3{margin:0;font-size:16px}.panel-head a{color:#d34bff;text-decoration:none;font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:13px}.stat{background:#0b0912;border:1px solid #352346;border-radius:12px;text-align:center;padding:13px 5px}.stat strong{display:block;font-size:22px;color:#d044ff}.stat:nth-child(2) strong{color:var(--green)}.stat:nth-child(3) strong{color:#ffc342}.stat:nth-child(4) strong{color:#26c9ff}.stat small{color:var(--muted)}
+.post{padding:16px}.post-top{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4d0877,#0c0914);border:1px solid #bd38ff;font-size:20px}.post-top b{font-size:14px}.post-top small{display:block;color:#968ba5;font-size:11px}.post p{color:#d7d0e0;line-height:1.8;font-size:14px}.post-actions{display:flex;justify-content:space-around;border-top:1px solid rgba(255,255,255,.07);padding-top:11px;color:#b7a9c8;font-size:13px}.members{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px}.member{text-align:center;background:#0b0912;border:1px solid #2d203d;border-radius:13px;padding:12px 5px}.member .avatar{margin:0 auto 7px;width:48px;height:48px}.member b{display:block;font-size:13px}.member small{color:var(--green);font-size:11px}.side-list{padding:8px 15px 14px}.side-list div{padding:10px 0;color:#d5cde0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}.side-list div:last-child{border:0}.join-card{margin:0 13px 14px;padding:13px;border:1px solid #7132a0;border-radius:13px;background:linear-gradient(110deg,rgba(110,0,190,.25),rgba(10,8,16,.8));text-align:center}.join-card b{display:block}.join-card small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 4%;display:flex;justify-content:space-between;align-items:center;color:#92879f;font-size:12px}footer strong{color:#d34bff;direction:ltr}
+
+.welcome-overlay{position:fixed;inset:0;background:rgba(5,2,12,.82);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.welcome-overlay.show{display:flex;animation:welcomeFade .25s ease}
+.welcome-card{width:min(460px,100%);position:relative;text-align:center;background:linear-gradient(145deg,#211333,#100b1b);border:1px solid #a855f7;border-radius:22px;padding:28px 22px;box-shadow:0 0 35px #8b5cf655;color:#fff}
+.welcome-mark{width:66px;height:66px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:#8b5cf733;border:1px solid #c084fc88;box-shadow:0 0 22px #a855f755}
+.welcome-card h2{margin:8px 0;color:#e9d5ff}.welcome-card p{line-height:1.9;color:#eee6f7;margin:12px 0}.welcome-card .welcome-tip{background:#ffffff0c;border:1px solid #a855f755;border-radius:14px;padding:12px;margin:14px 0;color:#e9d5ff;line-height:1.8}.welcome-close{position:absolute;left:12px;top:10px;border:0;background:transparent;color:#d8b4fe;font-size:25px;cursor:pointer}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+
+.toast{position:fixed;bottom:20px;left:20px;background:#171024;border:1px solid #a900ff;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--glow);display:none;z-index:20}
+@media(max-width:980px){nav{gap:0}nav a{padding:10px 8px;font-size:12px}.hero{grid-template-columns:1fr 1fr}.hero-art{display:none}.content{grid-template-columns:1fr 1.3fr}.content>.panel:last-child{grid-column:1/-1}.features{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.messenger{grid-template-columns:1fr;min-height:0}.chat-people{border-left:0;border-bottom:1px solid #352346;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}.chat-search{grid-column:1/-1}.chat-person{padding:7px 4px}.chat-window{min-height:370px}.chat-messages{min-height:230px}.quick-icons,.community-box,.feature-hub{grid-template-columns:1fr}.quick-icon{padding:14px}.topbar{height:68px;padding:0 4%}.brand{min-width:0}.brand h1{font-size:18px}.brand small{font-size:10px}.logo{width:43px;height:43px;font-size:25px}.menu{display:block}nav{display:none;position:absolute;top:68px;right:0;left:0;background:#0a0711;border-bottom:1px solid var(--line);padding:10px;flex-wrap:wrap;justify-content:center}nav.open{display:flex}nav a{width:30%;text-align:center}.actions .outline{display:none}.actions .btn{padding:8px 10px;font-size:12px}.hero{margin:14px 4%;padding:20px 16px;grid-template-columns:1fr;gap:16px}.hero h2{font-size:39px}.login{max-width:420px;width:100%;margin:auto}.features{grid-template-columns:repeat(2,1fr);gap:8px}.feature{padding:13px 7px}.content{grid-template-columns:1fr;margin-top:14px}.content>.panel:last-child{grid-column:auto}.members{grid-template-columns:repeat(4,1fr)}.member{padding:9px 2px}.member b{font-size:11px}.member .avatar{width:40px;height:40px}footer{gap:8px;flex-direction:column;text-align:center}}
+
+/* Ghost Team competition additions */
+.ghost-extra{max-width:1280px;margin:18px auto;padding:0 4%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ghost-extra .hub-card{min-width:0}.ghost-extra .wide{grid-column:1/-1}.ghost-input{width:100%;background:#0c0a13;border:1px solid #49315d;color:#fff;border-radius:9px;padding:10px;font:inherit;margin:6px 0}.ghost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ghost-mini{background:#0b0912;border:1px solid #49315d;border-radius:12px;padding:12px;text-align:center}.ghost-mini b{display:block;color:#d044ff;font-size:21px}.ghost-progress{height:10px;background:#08060d;border:1px solid #49315d;border-radius:20px;overflow:hidden;margin:10px 0}.ghost-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7100ff,#27ff70);transition:width .25s}.ghost-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ghost-badge{padding:8px 10px;border:1px solid #49315d;background:#0b0912;border-radius:10px;font-size:12px}.ghost-badge.locked{opacity:.38;filter:grayscale(1)}.ghost-duel-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ghost-duel-options button{min-width:0}.ghost-note{color:#aaa1bc;font-size:11px;line-height:1.8}
+@media(max-width:680px){.ghost-extra{grid-template-columns:1fr}.ghost-extra .wide{grid-column:auto}.ghost-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ghost-duel-options{grid-template-columns:1fr}}
+
+
+/* GHOST TEAM — visual refresh */
+:root{--bg:#070510;--panel:#100b1c;--panel2:#171027;--purple:#b52cff;--violet:#761cff;--pink:#ef4dff;--green:#63ffd0;--muted:#b9adc9;--line:rgba(190,105,255,.24);--glow:0 18px 55px rgba(91,0,160,.20)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(132,28,255,.26),transparent 42%),radial-gradient(ellipse at 4% 55%,rgba(44,18,92,.22),transparent 32%),#070510;letter-spacing:.05px}
+.topbar{height:82px;background:rgba(7,5,15,.82);border-bottom:1px solid rgba(190,105,255,.2);box-shadow:0 10px 35px #0006}
+.logo{border-radius:18px;background:linear-gradient(145deg,#38105d,#10091c);border:1px solid #c65aff;box-shadow:0 0 0 5px #a900ff12,0 0 30px #a900ff45}
+.brand h1{letter-spacing:.4px}.brand small{color:#d98aff}
+nav a{border:1px solid transparent}nav a:hover,nav a.active{background:linear-gradient(120deg,#a900ff24,#5e2cff18);border-color:#b52cff55;box-shadow:0 8px 25px #8500ff18}
+.hero{max-width:1440px;min-height:430px;margin:24px auto 20px;padding:34px 3%;grid-template-columns:1.08fr .92fr .82fr;gap:28px;border-radius:28px;border:1px solid #c15aff55;background:radial-gradient(ellipse at 18% 55%,#7314bd48,transparent 43%),radial-gradient(ellipse at 72% 12%,#4a1b7850,transparent 40%),linear-gradient(115deg,#160b25f5,#090711f7 60%,#0c0916f5);box-shadow:0 25px 80px #0008,0 0 50px #8200ff18;isolation:isolate}
+.hero:after{content:"GHOST TEAM  •  COMMUNITY  •  CREATIVITY";position:absolute;bottom:17px;left:25px;color:#d7b3ff38;direction:ltr;font:800 10px/1 Arial;letter-spacing:4px;pointer-events:none}
+.hero h2{font-size:clamp(40px,5vw,68px);text-shadow:0 8px 35px #000}.hero h2 span{color:#d16aff;text-shadow:0 0 30px #a000ff}.hero-copy p{max-width:520px;font-size:15px;color:#d7cce5}
+.eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #63ffd055;border-radius:30px;background:#63ffd00c;color:#7dffda}
+.hero-art{min-height:300px}.ghost{transform:scale(1.08);filter:drop-shadow(0 0 34px #a000ff99)}.orbit{width:285px;height:285px;border-color:#c46aff55;box-shadow:0 0 65px #8500ff22 inset}.ghost .hood{background:linear-gradient(145deg,#54326f,#171020 54%,#08060d);border:2px solid #b64aff;box-shadow:inset 0 0 30px #c050ff30,0 0 35px #a000ff44}.ghost .face{border-color:#a54bd4;background:#08050d;box-shadow:0 0 25px #a000ff44}.eye{height:10px;background:#e18aff;box-shadow:0 0 22px #d64bff}.ghost .body{background:linear-gradient(120deg,#39204e,#100b18);border-color:#9a40c8}
+.login{border-radius:24px;padding:23px;background:linear-gradient(150deg,#171027ed,#090711f2);border:1px solid #c05aff77;box-shadow:0 22px 50px #0008,0 0 30px #9d00ff1f}.login h3{font-size:21px}.field{border-radius:13px;padding:13px 14px;background:#090711;border-color:#554068}.btn{border-radius:13px;background:linear-gradient(115deg,#7715c8,#b52cff 60%,#8c20ff);border:1px solid #d58aff;box-shadow:0 9px 25px #8500ff35;transition:transform .2s,filter .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 32px #8500ff55}.btn.outline{border-color:#795a91;background:#ffffff06}
+.features{max-width:1320px;gap:14px;margin:24px auto}.feature,.quick-icon,.hub-card,.panel,.support-card{border-radius:20px;border-color:#b65aff35;background:linear-gradient(145deg,#171027ee,#0b0813f5);box-shadow:0 12px 35px #0005,0 0 22px #7800ff0c;transition:transform .22s,border-color .22s,box-shadow .22s}.feature:hover,.hub-card:hover,.panel:hover{transform:translateY(-3px);border-color:#c45aff88;box-shadow:0 18px 42px #0007,0 0 25px #8e00ff20}.feature .ico{font-size:29px}.feature b{font-size:15px}.feature small{font-size:12px}
+.quick-icons{gap:18px}.quick-icon{padding:20px 22px}.quick-icon:hover{transform:translateY(-5px);box-shadow:0 18px 42px #0008,0 0 30px #9d00ff30}.quick-icon .symbol{border-radius:19px;background:linear-gradient(145deg,#a900ff35,#5510a522);border-color:#bb59f4}
+.content{gap:18px;margin-top:25px}.panel-head{padding:17px 18px;border-bottom:1px solid #ffffff12}.panel-head h3{font-size:17px}.post{padding:18px}.avatar{box-shadow:0 0 0 3px #a900ff19,0 0 20px #a900ff25}
+.support-card{padding:24px}.support-card h3,.hub-card h3{font-size:19px}.support-tip{border-right:3px solid #d16aff;background:#a900ff12;border-radius:12px}
+.feature-hub,.community-box{gap:18px}.hub-card{padding:20px}.quiz-option{border-radius:12px;padding:11px 14px;transition:.18s}.quiz-option:hover{background:#29143c;border-color:#d16aff;transform:translateX(-2px)}
+footer{margin-top:35px;padding:28px 4%;background:#080610;border-top:1px solid #b65aff35;color:#b9adc9}footer strong{color:#d16aff;letter-spacing:2px}
+@media(max-width:980px){.hero{margin:18px 3%;grid-template-columns:1fr 1fr}.hero-art{display:flex}.login{max-width:420px}.features{padding:0 3%}}
+@media(max-width:680px){.hero{margin:13px 3%;padding:22px 17px;grid-template-columns:1fr;min-height:0;gap:12px;border-radius:22px}.hero-art{min-height:205px;grid-row:2}.ghost{transform:scale(.78);height:220px}.orbit{width:220px;height:220px}.hero-copy{grid-row:1}.login{grid-row:3}.hero h2{font-size:42px}.hero:after{display:none}.features{padding:0 3%;margin:15px auto}.quick-icons,.content,.feature-hub,.community-box{padding-left:3%;padding-right:3%}.quick-icon{border-radius:17px}.topbar{height:70px}.topbar nav{top:70px}}
+
+
+/* نظام التنقل بالأيقونات: الصفحة الرئيسية نظيفة، وكل قسم يفتح منفرداً */
+body.icon-app main > .support-section,
+body.icon-app main > .feature-hub,
+body.icon-app main > .ghost-extra,
+body.icon-app main > .content,
+body.icon-app main > .community-box,
+body.icon-app main > #leadership {display:none}
+body.icon-app main > .hero,
+body.icon-app main > .features,
+body.icon-app main > .quick-icons {display:block}
+body.icon-app main > .features {display:none}
+body.icon-app main > .quick-icons {display:grid}
+body.icon-app .page-view {display:block!important;max-width:1280px;margin:20px auto;padding:0 4%}
+body.icon-app .page-view .hub-card,
+body.icon-app .page-view .panel,
+body.icon-app .page-view .support-card {display:block}
+body.icon-app .page-view .feature-hub,
+body.icon-app .page-view .ghost-extra,
+body.icon-app .page-view .content,
+body.icon-app .page-view .community-box {display:block}
+body.icon-app .page-view .hub-card,
+body.icon-app .page-view .panel {margin:0 0 14px}
+body.icon-app .page-view .panel {width:100%}
+body.icon-app .quick-icon.active {border-color:#d16aff;box-shadow:0 0 0 2px #a900ff30,0 0 25px #a900ff35}
+.page-back {display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 14px;border:1px solid #75409a;border-radius:12px;background:#160d22;color:#f1dcff;font:inherit;cursor:pointer}
+.page-heading {color:#e8c5ff;margin:0 0 14px;font-size:20px}
+
+
+.register-card{max-width:760px;margin:0 auto}
+.register-form label{display:block;color:#eadcf6;font-weight:700;font-size:13px}
+.register-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.register-form .field{display:block;margin:7px 0 3px;width:100%;min-width:0}
+.register-consent{display:flex!important;align-items:center;gap:9px;margin-top:14px;font-weight:500!important;line-height:1.8}
+.register-consent input{accent-color:#a900ff;width:17px;height:17px}
+.register-feedback{font-size:12px;color:#c7b5d8;text-align:center;margin:12px 0 0}
+.register-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:20px}
+.register-benefits>div{padding:12px 8px;text-align:center;border:1px solid #713b91;border-radius:13px;background:#a900ff10}
+.register-benefits b,.register-benefits small{display:block}
+.register-benefits small{color:#aaa1bc;font-size:11px}
+@media(max-width:600px){.register-grid{grid-template-columns:1fr}.register-benefits{grid-template-columns:1fr}}
+
+
+/* صفحة الدخول المنفصلة بعد إخفاء النموذج من الواجهة */
+.login-card{max-width:460px;margin:0 auto}
+.quick-icon.icon-only{justify-content:center}
+@media(min-width:981px){.hero{grid-template-columns:1.15fr .85fr}}
+body.page-open main > .hero,body.page-open main > .quick-icons{display:none!important}
+/* قبل إنشاء الحساب: لا يظهر إلا نموذج التسجيل */
+/* بوابة الدخول: قبل العضوية لا يظهر إلا خياري الدخول وإنشاء الحساب */
+body.gated .topbar,body.gated footer{display:none!important}
+body.gated main > :not(.page-view){display:none!important}
+body.gated main > .page-view{display:none!important}
+body.gated main > .page-view[data-id="auth-gate"],
+body.gated main > .page-view[data-id="create-account"],
+body.gated main > .page-view[data-id="login-page"]{display:block!important;min-height:75vh;padding:24px 4%}
+body.gated .page-view[data-id="auth-gate"] .page-back,
+body.gated .page-view[data-id="auth-gate"] .page-heading,
+body.gated .page-view[data-id="create-account"] .page-back,
+body.gated .page-view[data-id="create-account"] .page-heading,
+body.gated .page-view[data-id="login-page"] .page-back,
+body.gated .page-view[data-id="login-page"] .page-heading{display:none!important}
+.auth-gate-card{max-width:520px;margin:8vh auto 0;padding:30px 22px;text-align:center;border:1px solid #a900ff;border-radius:22px;background:linear-gradient(145deg,#171027,#090710);box-shadow:0 0 35px #8500ff30}
+.auth-gate-card .gate-logo{font-size:58px;filter:drop-shadow(0 0 18px #b82cff);margin-bottom:8px}
+.auth-gate-card h2{margin:5px 0 8px;color:#e6c2ff;font-size:25px}
+.auth-gate-card p{color:#b9adc9;line-height:1.9;margin:0 0 22px}
+.auth-gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-gate-actions .btn{width:100%;padding:14px 10px}
+.auth-return{display:block;text-align:center;margin:12px 0;color:#cda8e8;text-decoration:none;font-size:13px}
+@media(max-width:520px){.auth-gate-actions{grid-template-columns:1fr}.auth-gate-card{margin-top:4vh;padding:25px 17px}}
+
+
+/* إخفاء أيقونة تسجيل الدخول من الواجهة الرئيسية فقط، مع إبقاء صفحة الدخول ووظيفتها */
+.quick-icons > a.quick-icon[href="#login-page"]{display:none!important}
+
+.player-avatar-wrap{width:104px;height:104px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #b52cff;box-shadow:0 0 22px #a900ff55;background:#1b1028;font-size:48px}
+.player-avatar-wrap img{width:100%;height:100%;object-fit:cover}
+.player-avatar-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px auto 14px;max-width:330px}
+.player-avatar-choice{width:48px;height:48px;border-radius:12px;border:1px solid #68418a;background:#160d21;color:#fff;font-size:25px;cursor:pointer}
+.player-avatar-choice.active{border:2px solid #d65cff;background:#3a1852;box-shadow:0 0 12px #b52cff88}
+/* الدعم المستمر أصبح أيقونة مستقلة، لذلك نخفي قسم الخدمات الفارغ */
+#services{display:none!important}
+.quick-icons > a.quick-icon[href="#services"]{display:none!important}
+</style>
+
+<style>
+/* دعوة الانضمام إلى مجموعة واتساب في أسفل الموقع */
+.site-footer{display:block!important;margin-top:38px;padding:28px 4% 18px!important;background:linear-gradient(180deg,#0d0915,#080610)!important;border-top:1px solid #b65aff45!important;color:#b9adc9}
+.footer-whatsapp{max-width:740px;margin:0 auto 20px;padding:17px 20px;display:flex;align-items:center;justify-content:center;gap:15px;text-align:right;border:1px solid rgba(37,211,102,.35);border-radius:18px;background:radial-gradient(ellipse at 85% 20%,rgba(37,211,102,.13),transparent 45%),linear-gradient(135deg,#171027,#0b0a10);box-shadow:0 0 28px rgba(37,211,102,.08)}
+.footer-wa-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);font-size:28px}
+.footer-wa-copy{max-width:650px}
+.footer-wa-copy small{color:#55df8b;font-size:10px;letter-spacing:2px;direction:ltr;display:inline-block}
+.footer-wa-copy h3{margin:5px 0 5px;color:#fff;font-size:18px}
+.footer-wa-copy p{margin:0 0 10px;color:#c9bfd4;line-height:1.7;font-size:13px}
+.footer-wa-button{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;background:#20c763;color:#062b15;text-decoration:none;font-weight:800;box-shadow:0 7px 20px rgba(32,199,99,.2);transition:transform .2s,filter .2s}
+.footer-wa-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.footer-wa-button span{font-size:17px;line-height:1}
+.footer-meta{max-width:1200px;margin:0 auto;padding-top:16px;border-top:1px solid #b65aff25;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#92879f;font-size:12px}
+.footer-meta strong{color:#d16aff;letter-spacing:2px;direction:ltr}
+@media(max-width:680px){.footer-whatsapp{padding:13px 12px;gap:10px;align-items:flex-start}.footer-wa-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:22px}.footer-wa-copy h3{font-size:15px}.footer-wa-copy p{font-size:12px}.footer-wa-button{font-size:12px;padding:8px 11px}.footer-meta{flex-direction:column;text-align:center}}
+</style>
+
+<style>
+/* خلفية محسّنة: تدرجات بنفسجية هادئة ولمسات ضوء ناعمة */
+html{background:#070510}
+body{
+  background:
+    radial-gradient(ellipse 720px 520px at 12% 8%,rgba(126,35,210,.22),transparent 70%),
+    radial-gradient(ellipse 620px 480px at 92% 28%,rgba(76,35,150,.18),transparent 72%),
+    radial-gradient(ellipse 760px 560px at 50% 100%,rgba(30,12,65,.24),transparent 72%),
+    linear-gradient(145deg,#090612 0%,#070510 48%,#0b0714 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(190,130,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(190,130,255,.035) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+@media(max-width:680px){
+  body{background-attachment:scroll}
+  body:before{background-size:34px 34px;opacity:.12}
+}
+</style>
+
+</head>
+<body class="gated">
+<header class="topbar">
+  <div class="brand"><div class="logo">👻</div><div><h1>تيم الشبح</h1><small>GHOST TEAM</small></div></div>
+  <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="فتح القائمة">☰</button>
+  <nav id="nav">
+    <a class="active" href="#home">⌂ الرئيسية</a><a href="#talk">▤ المناقشات</a><a href="#members">♟ الأعضاء</a><a href="#events">★ الأنشطة</a><a href="#security">⬡ الأمان</a>
+  </nav>
+  <div class="actions"><button class="btn outline" type="button" onclick="ghostOpenPage('login-page')">🔐 دخول</button><button class="btn" type="button" onclick="ghostOpenPage('create-account')">📝 إنشاء حساب</button></div>
+</header>
+
+<main id="home">
+<section class="support-section" id="auth-gate" data-title="بوابة الدخول">
+  <div class="auth-gate-card">
+    <div class="gate-logo">👻</div>
+    <h2>مرحباً بك في تيم الشبح</h2>
+    <p>سجّل دخولك أو أنشئ حساباً جديداً للمتابعة.</p>
+    <div class="auth-gate-actions">
+      <button class="btn outline" type="button" onclick="ghostOpenPage('login-page')">🔐 تسجيل الدخول</button>
+      <button class="btn" type="button" onclick="ghostOpenPage('create-account')">📝 إنشاء حساب</button>
+    </div>
+  </div>
+</section>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">✦ مجتمع تقني • منصة إبداع • عالم من المعرفة</div>
+    <h2>تيم الشبح <span>GHOST TEAM</span></h2>
+    <p>مكان يجمع عشاق التقنية والأمن السيبراني والبرمجة؛ شارك أفكارك، تعلّم مهارات جديدة، وكن جزءاً من مجتمع يصنع الفرق.</p>
+
+  </div>
+  <div class="hero-art" aria-label="شعار الشبح"><div class="orbit"></div><div class="ghost"><div class="hood"></div><div class="face"><i class="eye"></i><i class="eye"></i></div><div class="body"></div></div></div>
+</section>
+
+<section class="features" id="services">
+  <a class="feature support-link" href="#security" aria-label="افتح مركز الأمان"><div class="ico">🛡️</div><b>مركز الأمان</b><small>حماية الحساب والخصوصية</small></a>
+  <div class="feature"><div class="ico">💬</div><b>مناقشات حية</b><small>شارك أفكارك</small></div>
+  <div class="feature"><div class="ico">👥</div><b>مجتمع قوي</b><small>أصدقاء وخبرات</small></div>
+  <div class="feature"><div class="ico">⚡</div><b>محتوى مميز</b><small>تقنية ومعرفة</small></div>
+  <a class="feature support-link" href="#support" aria-label="افتح الدعم المستمر"><div class="ico">🎧</div><b>دعم مستمر</b><small>تحفيز ونصائح تقنية يومية</small></a>
+</section>
+
+<section class="support-section" id="security">
+  <div class="support-card">
+    <div class="panel-head" style="padding:0 0 12px"><h3>🛡️ مركز الأمان والحماية | تيم الشبح</h3><span style="color:#c98aff;font-size:12px">وعيُك يحميك</span></div>
+    <p>أهلاً بك في مركز الأمان. هنا تجد إرشادات عملية تساعدك على حماية حساباتك وبياناتك أثناء استخدام الموقع والإنترنت. تذكّر: هذه نصائح توعوية، ولا تعني أن الموقع محمي تقنياً بشكل كامل.</p>
+    <div class="support-tip"><b>🔐 1. كلمات المرور</b><br>استخدم كلمة مرور طويلة وفريدة لكل حساب، ولا تشاركها مع أي شخص. استخدم مدير كلمات مرور موثوقاً عند الحاجة.</div>
+    <div class="support-tip"><b>📲 2. التحقق بخطوتين</b><br>فعّل المصادقة الثنائية (2FA) في بريدك وحساباتك المهمة، واحتفظ برموز الاسترداد في مكان آمن.</div>
+    <div class="support-tip"><b>🎣 3. الروابط والرسائل المشبوهة</b><br>لا تضغط على رابط مجهول ولا ترسل كلمة المرور أو رمز التحقق لأي شخص، حتى لو ادّعى أنه من الإدارة.</div>
+    <div class="support-tip"><b>🧑‍💻 4. حماية جهازك</b><br>حدّث نظام التشغيل والمتصفح، وحمّل البرامج من مصادرها الرسمية، واقفل جهازك عند الابتعاد عنه.</div>
+    <div class="support-tip"><b>🛑 5. عند حدوث مشكلة</b><br>غيّر كلمة المرور فوراً من الموقع الرسمي، سجّل الخروج من الجلسات الأخرى إن أمكن، وأبلغ إدارة تيم الشبح دون نشر بياناتك الخاصة.</div>
+    <div class="support-tip"><b>🤝 6. احترام خصوصية الأعضاء</b><br>لا تنشر أرقام الهواتف أو كلمات المرور أو الصور والمعلومات الشخصية للآخرين دون إذنهم.</div>
+    <button class="btn" type="button" onclick="nextSecurityTip()">✨ اعرض نصيحة أمان إضافية</button>
+    <p id="securityExtra" aria-live="polite" style="margin-top:12px;color:#e8d9f5">نصيحة إضافية: تأكد من عنوان الموقع قبل تسجيل الدخول، وابحث عن أخطاء الإملاء أو النطاقات المقلّدة.</p>
+  </div>
+</section>
+
+<section class="support-section" id="support">
+  <div class="support-card">
+    <div class="panel-head" style="padding:0 0 12px"><h3>🎧 الدعم المستمر | رسالة لك من تيم الشبح</h3><span style="color:#c98aff;font-size:12px">معاً نتطور</span></div>
+    <p id="supportMessage">لا تنتظر أن تصبح خبيراً حتى تبدأ؛ ابدأ بما تعرفه اليوم، وتعلّم شيئاً جديداً كل يوم. كل خطوة صغيرة تقرّبك من هدفك.</p>
+    <div class="support-tip"><b>💡 نصيحة للمجال:</b> <span id="supportTip">في البرمجة والأمن السيبراني، التعلّم المستمر والتجربة داخل بيئات قانونية وآمنة هما أساس التطور.</span></div>
+    <button class="btn" type="button" onclick="nextSupportMessage()">✨ رسالة ونصيحة جديدة</button>
+  </div>
+</section>
+
+<section class="quick-icons" aria-label="أقسام تفاعلية">
+  <a class="quick-icon icon-only" href="#login-page" aria-label="تسجيل الدخول" title="تسجيل الدخول"><span class="symbol">🔐</span></a>
+  <!-- تم إخفاء أيقونة إنشاء الحساب من الواجهة الرئيسية بناءً على طلب المستخدم -->
+  <a class="quick-icon" href="#talk"><span class="symbol">📢</span><span><b>المنشورات</b><small>آخر أخبار ومشاركات الفريق</small></span></a>
+  <a class="quick-icon" href="#notes"><span class="symbol">💡</span><span><b>النصائح والملاحظات</b><small>شارك معلومة مفيدة</small></span></a>
+  <a class="quick-icon" href="#opinions"><span class="symbol">💬</span><span><b>محادثات الأعضاء</b><small>دردشة مثل ماسنجر</small></span></a>
+  <a class="quick-icon" href="#hall-of-fame"><span class="symbol">🏆</span><span><b>النقاط والإنجازات</b><small>ارتقِ بمستواك داخل الفريق</small></span></a>
+  <a class="quick-icon" href="#academy"><span class="symbol">🎓</span><span><b>أكاديمية الشبح</b><small>تعلم واختبر معلوماتك</small></span></a>
+  <a class="quick-icon" href="#notifications"><span class="symbol">🔔</span><span><b>مركز الإشعارات</b><small>آخر تنبيهات المجتمع</small></span></a>
+  <a class="quick-icon" href="#admin-preview"><span class="symbol">👑</span><span><b>إدارة الفريق</b><small>أدوات المشرفين</small></span></a>
+  <a class="quick-icon" href="#ghost-duel"><span class="symbol">⚔️</span><span><b>تحدي اللاعبين</b><small>نافس لاعباً آخر</small></span></a>
+  <a class="quick-icon" href="#ghost-profile"><span class="symbol">👤</span><span><b>ملف اللاعب</b><small>اسمك وتقدمك</small></span></a>
+  <a class="quick-icon" href="#support"><span class="symbol">🎧</span><span><b>الدعم المستمر</b><small>تحفيز ونصائح تقنية يومية</small></span></a>
+  <a class="quick-icon" href="#leadership"><span class="symbol">👑</span><span><b>قيادة الفريق</b><small>المؤسس والمسؤول عن الفريق</small></span></a>
+  <a class="quick-icon" href="#security"><span class="symbol">🛡️</span><span><b>مركز الأمان</b><small>حماية وخصوصية</small></span></a>
+</section>
+
+<section class="feature-hub" aria-label="مميزات تيم الشبح الجديدة">
+  <div class="hub-card" id="hall-of-fame">
+    <h3>🏆 أسطورة الشبح — النقاط والإنجازات</h3>
+    <p>اجمع النقاط بحل أسئلة الأكاديمية والأنشطة المفيدة. كل إجابة صحيحة تمنحك 5 نقاط، وتُحفظ نتيجتك على هذا الجهاز.</p>
+    <div><span class="hub-stat">⭐ نقاطك: <b id="myPoints">0</b></span><span class="hub-stat">🎖️ مستواك: <b id="myLevel">مبتدئ</b></span></div>
+    <div class="hub-actions"><span class="hub-stat">🎯 أكمل دروس الأكاديمية لجمع النقاط</span><button class="btn outline" type="button" id="resetPoints">إعادة التصفير</button></div>
+    <ul class="hub-list" id="leaderboard"><li>ابدأ التحديات لتظهر نتيجتك هنا.</li></ul>
+  </div>
+  <div class="hub-card" id="academy">
+    <h3>🎓 أكاديمية الشبح</h3>
+    <p>اختبر نفسك في 300 سؤال: 100 في الشبكات، و100 في البرمجة، و100 في الأمن السيبراني، بثلاثة مستويات: سهل ومتوسط وصعب. كل إجابة صحيحة تمنحك 5 نقاط، والإجابة الخاطئة تخصم نقطتين.</p>
+    <ul><li>💻 أساسيات البرمجة</li><li>🌐 الشبكات والإنترنت</li><li>🛡️ مبادئ الأمن السيبراني الأخلاقي</li></ul>
+    <div class="academy-filters" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+      <label>المجال <select id="quizCategory" class="form-control"><option value="all">كل المجالات</option><option value="الشبكات">🌐 الشبكات</option><option value="البرمجة">💻 البرمجة</option><option value="الأمن السيبراني">🛡️ الأمن السيبراني</option></select></label>
+      <label>المستوى <select id="quizDifficulty" class="form-control"><option value="all">كل المستويات</option><option value="سهل">سهل</option><option value="متوسط">متوسط</option><option value="صعب">صعب</option></select></label>
+    </div>
+    <p id="quizProgress" class="hub-stat" aria-live="polite">السؤال 1</p>
+    <b id="quizQuestion">جاري تجهيز أسئلة الأكاديمية...</b>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite">اختر الإجابة الصحيحة لتحصل على 5 نقاط.</p>
+    <button class="btn outline" type="button" id="nextQuiz" hidden>السؤال التالي ←</button>
+  </div>
+  <div class="hub-card" id="notifications">
+    <h3>🔔 مركز الإشعارات</h3>
+    <p>تابع تنبيهات الفريق، ويمكنك حفظ حالة قراءتها على هذا الجهاز.</p>
+    <p class="hub-stat" id="notificationStatus" aria-live="polite">جارٍ تحميل الإشعارات…</p>
+    <div class="notification-item" data-notification-id="welcome">📢 مرحباً بك في النسخة المطورة من تيم الشبح.</div>
+    <div class="notification-item" data-notification-id="academy">🎓 أصبحت الأكاديمية تضم 300 سؤال في ثلاثة مجالات.</div>
+    <div class="notification-item" data-notification-id="points">🏆 شارك في الأنشطة لزيادة نقاطك.</div>
+    <button class="btn outline" type="button" id="markNotifications" aria-pressed="false">تحديد الكل كمقروء</button>
+  </div>
+  <div class="hub-card" id="admin-preview">
+    <h3>👑 لوحة قيادة وإدارة الفريق</h3>
+    <p>واجهة توضيحية لأدوات المشرفين، وليست صلاحيات إدارة فعلية بعد.</p>
+    <ul><li>👥 متابعة الأعضاء والأنشطة</li><li>📣 تجهيز إعلان للمجتمع</li><li>🚫 مراجعة البلاغات والمحتوى المخالف</li><li>📊 متابعة الإحصائيات</li></ul>
+    <label for="adminAnnouncement">تجربة كتابة إعلان:</label><br><input id="adminAnnouncement" placeholder="اكتب إعلاناً تجريبياً" style="width:100%;margin-top:8px">
+    <button class="btn" type="button" id="previewAnnouncement">معاينة الإعلان</button>
+    <p id="announcementPreview" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="ghost-extra" aria-label="مميزات المنافسة والتقدم">
+  <div class="hub-card" id="ghost-profile">
+    <h3>👤 ملف اللاعب</h3>
+    <p>حدّث اسمك وصورتك التي تظهر في ملف اللاعب.</p>
+    <div class="player-avatar-wrap">
+      <img id="ghostPlayerAvatar" alt="الصورة الشخصية للاعب" hidden>
+      <span id="ghostPlayerAvatarFallback">👤</span>
+    </div>
+    <p style="margin:8px 0 5px">اختر صورة جاهزة لشخصيتك:</p>
+    <div class="player-avatar-choices" id="ghostAvatarChoices" aria-label="اختيار صورة اللاعب">
+      <button class="player-avatar-choice" type="button" data-avatar="👻" aria-label="شبح">👻</button>
+      <button class="player-avatar-choice" type="button" data-avatar="🥷" aria-label="نينجا">🥷</button>
+      <button class="player-avatar-choice" type="button" data-avatar="🛡️" aria-label="درع">🛡️</button>
+      <button class="player-avatar-choice" type="button" data-avatar="⚔️" aria-label="سيفان">⚔️</button>
+      <button class="player-avatar-choice" type="button" data-avatar="💪" aria-label="قوة">💪</button>
+      <button class="player-avatar-choice" type="button" data-avatar="🐺" aria-label="ذئب">🐺</button>
+      <button class="player-avatar-choice" type="button" data-avatar="🕷️" aria-label="عنكبوت">🕷️</button>
+      <button class="player-avatar-choice" type="button" data-avatar="🔥" aria-label="نار">🔥</button>
+    </div>
+    <label class="btn outline" for="ghostPlayerPhoto" style="display:inline-block;cursor:pointer;margin:8px 0">📷 أو ارفع صورتك من الجهاز</label>
+    <input id="ghostPlayerPhoto" type="file" accept="image/*" hidden>
+    <label for="ghostPlayerName">اسم اللاعب</label>
+    <input class="ghost-input" id="ghostPlayerName" maxlength="24" placeholder="اكتب اسمك هنا">
+    <button class="btn" id="saveGhostProfile" type="button">حفظ الاسم</button>
+    <p class="ghost-note">الاسم والنتائج محفوظة محلياً في هذا المتصفح فقط.</p>
+  </div>
+  <div class="hub-card" id="ghost-daily">
+    <h3>🔥 تحدي اليوم</h3>
+    <p id="dailyChallengeText">سؤال يومي يتغير حسب التاريخ.</p>
+    <span class="hub-stat" id="dailyChallengeStatus">🎯 جاهز للتحدي</span>
+    <button class="btn" id="startDailyChallenge" type="button">ابدأ تحدي اليوم</button>
+    <p class="ghost-note">يمكن كسب نقاط السؤال مرة واحدة فقط، وتُحفظ المحاولة على هذا الجهاز.</p>
+  </div>
+  <div class="hub-card wide" id="ghost-progress">
+    <h3>📊 إحصائيات تقدمك</h3>
+    <div class="ghost-grid">
+      <div class="ghost-mini"><b id="statCorrect">0</b><small>إجابات صحيحة</small></div>
+      <div class="ghost-mini"><b id="statWrong">0</b><small>إجابات خاطئة</small></div>
+      <div class="ghost-mini"><b id="statAccuracy">0%</b><small>نسبة النجاح</small></div>
+    </div>
+    <div class="ghost-progress"><span id="ghostAccuracyBar"></span></div>
+    <h4>🏅 شاراتك وإنجازاتك</h4>
+    <div class="ghost-badges" id="ghostBadges"></div>
+  </div>
+  <div class="hub-card wide" id="ghost-duel">
+    <h3>⚔️ تحدي بين عضوين</h3>
+    <p>تحدي محلي على نفس الجهاز: يتناوب لاعبان على الإجابة عن السؤال نفسه. لا يرسل دعوات أو نتائج عبر الإنترنت حالياً.</p>
+    <div class="ghost-grid">
+      <label>اللاعب الأول<input class="ghost-input" id="duelName1" maxlength="20" value="اللاعب الأول"></label>
+      <label>اللاعب الثاني<input class="ghost-input" id="duelName2" maxlength="20" value="اللاعب الثاني"></label>
+      <div class="ghost-mini"><b id="duelScore">0 - 0</b><small>النتيجة</small></div>
+    </div>
+    <p id="duelTurn" class="hub-stat">اضغط بدء التحدي للعب</p>
+    <p class="hub-stat" id="duelTimer" aria-live="polite">⏱️ الزمن: 15 ثانية</p>
+    <b id="duelQuestion">جاهز للمنافسة؟</b>
+    <div class="ghost-duel-options" id="duelOptions"></div>
+    <div class="hub-actions"><button class="btn" type="button" id="startDuel">بدء / سؤال جديد</button><button class="btn outline" type="button" id="resetDuel">تصفير نتيجة التحدي</button></div>
+  </div>
+  <div class="hub-card wide" id="ghost-weekly">
+    <h3>🥇 لوحة المتصدرين</h3>
+    <p>ترتيب هذا الجهاز حسب النقاط المحفوظة محلياً. لن تظهر نتائج بقية الأعضاء إلا بعد ربط قاعدة بيانات مشتركة.</p>
+    <ul class="hub-list" id="weeklyLeaderboard"><li>لا توجد نتائج بعد.</li></ul>
+  </div>
+</section>
+
+<section class="content">
+  <div class="panel">
+    <div class="panel-head"><h3>📊 إحصائيات الموقع</h3><a href="#stats">عرض التفاصيل ←</a></div>
+    <div class="stats" id="stats">
+      <div class="stat"><strong>1.2K</strong><small>عضو</small></div>
+      <div class="stat"><strong>8.7K</strong><small>مشاركة</small></div>
+      <div class="stat"><strong>450</strong><small>مناقشة</small></div>
+      <div class="stat"><strong>24/7</strong><small>مجتمع نشط</small></div>
+    </div>
+    <div class="panel-head" id="members"><h3>⭐ أعضاء مميزون</h3><a href="#members">عرض الكل ←</a></div>
+    <div class="members">
+      <div class="member"><div class="avatar">👻</div><b>كالي</b><small>مشرف عام</small></div>
+      <div class="member"><div class="avatar">🐺</div><b>Hussein</b><small>عضو نشط</small></div>
+      <div class="member"><div class="avatar">💻</div><b>المهندس</b><small>عضو مميز</small></div>
+      <div class="member"><div class="avatar">🦊</div><b>Dark King</b><small>عضو مميز</small></div>
+    </div>
+  </div>
+
+  <div class="panel" id="talk">
+    <div class="panel-head"><h3>📢 أحدث المنشورات</h3><a href="#talk">عرض الكل ←</a></div>
+    <article class="post">
+      <div class="post-top"><div class="avatar">👻</div><div><b>تيم الشبح <span style="color:#29dfff">✓</span></b><small>منذ 10 دقائق · إعلان تجريبي</small></div></div>
+      <p>مرحباً بكم في مجتمع تيم الشبح 🔥<br>معاً نصنع مجتمعاً أقوى يجمع بين التقنية والأمن والإبداع. شاركونا أفكاركم وأسئلتكم!</p>
+      <div class="post-actions"><span>💜 152 إعجاب</span><span>💬 37 تعليق</span><span>↗ مشاركة</span></div>
+    </article>
+    <article class="post" style="border-top:1px solid rgba(255,255,255,.07)">
+      <div class="post-top"><div class="avatar">💻</div><div><b>مجتمع المطورين</b><small>منذ ساعة · نقاش تجريبي</small></div></div>
+      <p>ما المهارة التقنية التي تعمل على تطويرها هذا الأسبوع؟ خلونا نتبادل الخبرات ونتعلم من بعض.</p>
+      <div class="post-actions"><span>💜 48 إعجاب</span><span>💬 12 تعليق</span><span>↗ مشاركة</span></div>
+    </article>
+  </div>
+
+  <aside class="panel" id="security">
+    <div class="panel-head"><h3>💎 مميزاتنا</h3></div>
+    <div class="side-list"><div>✓ مجتمع تقني متكامل</div><div>✓ مناقشات وتبادل خبرات</div><div>✓ محتوى تعليمي وتقني</div><div>✓ اهتمام بالأمان والخصوصية</div><div>✓ مساحة للإبداع والتعاون</div></div>
+    <div class="join-card" id="events"><b>👻 انضم إلى تيم الشبح</b><small>كن جزءاً من مجتمعنا المميز</small><br><button class="btn" style="margin-top:10px" onclick="demo('قريباً: التسجيل متاح بعد ربط النظام')">ابدأ الآن</button></div>
+  </aside>
+</section>
+
+<section class="panel" id="leadership" style="max-width:1500px;margin:16px auto 28px;padding:0 2.5%;background:transparent;border:0;box-shadow:none">
+  <div class="panel" style="border-color:rgba(190,85,255,.45)">
+    <div class="panel-head"><h3>👑 قيادة الفريق</h3><a href="#leadership">تعرف على قادة تيم الشبح</a></div>
+    <div class="members" style="grid-template-columns:repeat(2,minmax(0,1fr));padding:18px">
+      <div class="member" style="padding:20px 12px">
+        <div class="avatar" style="width:64px;height:64px;font-size:29px">👑</div>
+        <b style="font-size:16px">مؤسس تيم الشبح</b><small>المؤسس</small>
+        <a class="btn" style="display:inline-block;text-decoration:none;margin-top:12px;font-size:12px" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=100085510153680">زيارة فيسبوك ↗</a>
+      </div>
+      <div class="member" style="padding:20px 12px">
+        <div class="avatar" style="width:64px;height:64px;font-size:29px">🛡️</div>
+        <b style="font-size:16px">عبدو</b><small>مشرف تيم الشبح</small>
+        <a class="btn" style="display:inline-block;text-decoration:none;margin-top:12px;font-size:12px" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61594170844037">زيارة فيسبوك ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="community-box">
+  <div class="panel" id="notes">
+    <div class="panel-head"><h3>💡 ركن النصائح والملاحظات</h3><small>شارك المعرفة</small></div>
+    <form class="community-form" id="notesForm">
+      <textarea id="noteText" maxlength="1000" placeholder="اكتب نصيحة أو ملاحظة مفيدة لأعضاء تيم الشبح..." required></textarea>
+      <button class="btn" type="submit">نشر الملاحظة</button>
+    </form>
+    <div class="community-list" id="notesList"><div class="community-entry"><small>إدارة تيم الشبح</small><p>أهلاً بكم! شاركونا النصائح التقنية والملاحظات المفيدة باحترام.</p></div></div>
+  </div>
+  <div class="panel" id="opinions">
+    <div class="panel-head"><h3>💬 محادثات الأعضاء</h3><small>دردشة مباشرة</small></div>
+    <div class="messenger" dir="rtl">
+      <aside class="chat-people">
+        <div class="chat-search"><input id="chatSearch" type="search" placeholder="ابحث عن عضو..."></div>
+        <button class="chat-person active" data-chat="kali"><span class="chat-avatar">👻</span><span class="chat-person-info"><b>كالي</b><small><span class="status-online">نشط الآن</span></small></span><i class="online-dot"></i></button>
+        <button class="chat-person" data-chat="hussein"><span class="chat-avatar">🐺</span><span class="chat-person-info"><b>Hussein</b><small><span class="status-online">نشط الآن</span></small></span><i class="online-dot"></i></button>
+        <button class="chat-person" data-chat="engineer"><span class="chat-avatar">💻</span><span class="chat-person-info"><b>المهندس</b><small><span class="status-offline">آخر ظهور منذ ساعة</span></small></span><i class="offline-dot"></i></button>
+        <button class="chat-person" data-chat="darkking"><span class="chat-avatar">🦊</span><span class="chat-person-info"><b>Dark King</b><small><span class="status-offline">آخر ظهور أمس</span></small></span><i class="offline-dot"></i></button>
+      </aside>
+      <section class="chat-window">
+        <div class="chat-head"><span class="chat-avatar" id="activeChatAvatar">👻</span><div><b id="activeChatName">كالي</b><small id="activeChatStatus">متصل الآن</small></div></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <form class="chat-compose" id="chatForm"><input id="chatInput" maxlength="1000" autocomplete="off" placeholder="اكتب رسالة..." required><button class="btn" type="submit" aria-label="إرسال الرسالة">إرسال ➤</button></form>
+      </section>
+    </div>
+    <p class="chat-note">حالة الاتصال والظهور هنا تجريبية للعرض فقط، والكتابة تظهر لك محلياً. لا يمكن معرفة نشاط الأعضاء الحقيقي أو إظهار «يكتب الآن» للطرف الآخر إلا بعد ربط الموقع بقاعدة بيانات مشتركة ونظام حضور مباشر. المحادثات حالياً تُحفظ على نفس الجهاز والمتصفح فقط.</p>
+  </div>
+</section>
+
+
+<section class="support-section" id="login-page" data-title="🔐 تسجيل الدخول">
+  <div class="support-card login-card">
+    <a class="auth-return" href="#auth-gate">← العودة لخيارات الدخول</a>
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:44px;filter:drop-shadow(0 0 16px #b82cff)">🔐</div>
+      <h2 style="margin:4px 0;color:#e6c2ff">أهلاً بعودتك</h2>
+      <p style="margin:0;color:#b9adc9">سجّل دخولك للوصول إلى حسابك في تيم الشبح.</p>
+    </div>
+    <form id="ghostLoginForm" class="register-form" novalidate>
+      <label>اسم المستخدم أو البريد الإلكتروني
+        <input class="field" name="identifier" type="text" placeholder="اسم المستخدم أو name@example.com" autocomplete="username" maxlength="120" required>
+      </label>
+      <label style="margin-top:10px">كلمة المرور
+        <input class="field" name="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" maxlength="128" required>
+      </label>
+      <button class="btn" type="button" id="loginBtn" style="width:100%;margin-top:16px">دخول ←</button>
+      <p id="loginFeedback" role="status" aria-live="polite" class="register-feedback">أدخل بياناتك ثم اضغط دخول.</p>
+    </form>
+    <div style="text-align:center;margin-top:14px;font-size:13px;color:#b9adc9">ليس لديك حساب؟ <a href="#create-account" style="color:#7dffda;font-weight:700;text-decoration:none">📝 إنشاء حساب جديد</a></div>
+    <p style="font-size:11px;color:#a99bb9;text-align:center;margin:16px 0 0">نسخة تجريبية: بيانات الحساب محفوظة على هذا الجهاز والمتصفح فقط. الحماية الفعلية تحتاج ربط نظام تسجيل دخول آمن.</p>
+  </div>
+</section>
+
+<section class="support-section" id="create-account" data-title="📝 إنشاء حساب جديد">
+  <div class="support-card register-card">
+    <a class="auth-return" href="#auth-gate">← العودة لخيارات الدخول</a>
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:44px;filter:drop-shadow(0 0 16px #b82cff)">👻</div>
+      <h2 style="margin:4px 0;color:#e6c2ff">انضم إلى عائلة الشبح</h2>
+      <p style="margin:0;color:#b9adc9">أنشئ ملف عضويتك وابدأ رحلتك في مجتمع التقنية والإبداع.</p>
+    </div>
+    <form id="ghostRegisterForm" class="register-form" novalidate>
+      <div class="register-grid">
+        <label>اسم المستخدم
+          <input class="field" name="username" type="text" placeholder="الاسم الذي سيظهر للأعضاء" minlength="3" maxlength="24" autocomplete="username" required>
+        </label>
+        <label>البريد الإلكتروني
+          <input class="field" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        </label>
+        <label>رقم الهاتف
+          <input class="field" name="phone" type="tel" placeholder="+249 9X XXX XXXX" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label>المستوى التقني
+          <select class="field" name="level" required>
+            <option value="">اختر مستواك</option>
+            <option>مبتدئ</option><option>متوسط</option><option>متقدم</option>
+          </select>
+        </label>
+        <label>كلمة المرور
+          <input class="field" name="password" type="password" placeholder="8 أحرف على الأقل" minlength="8" autocomplete="new-password" required>
+        </label>
+        <label>تأكيد كلمة المرور
+          <input class="field" name="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور" minlength="8" autocomplete="new-password" required>
+        </label>
+      </div>
+      <label class="register-consent"><input type="checkbox" name="terms" required> أوافق على احترام قوانين مجتمع تيم الشبح وعدم إساءة استخدام المنصة.</label>
+      <button class="btn" type="button" id="registerBtn" style="width:100%;margin-top:16px">إنشاء الحساب ←</button>
+      <p id="registerFeedback" role="status" aria-live="polite" class="register-feedback">بعد إنشاء الحساب ستنتقل إلى الصفحة الرئيسية.</p>
+    </form>
+    <p style="text-align:center;font-size:13px;color:#b9adc9;margin:14px 0 0">لديك حساب؟ <a href="#login-page" style="color:#7dffda;font-weight:700;text-decoration:none">🔐 تسجيل الدخول</a></p>
+    <div class="register-benefits">
+      <div>🎓 <b>أكاديمية الشبح</b><small>تعلّم واختبر مهاراتك</small></div>
+      <div>🏆 <b>نقاط وإنجازات</b><small>تابع تقدمك داخل الفريق</small></div>
+      <div>🤝 <b>مجتمع تقني</b><small>شارك وتبادل الخبرات</small></div>
+    </div>
+    <p style="font-size:11px;color:#a99bb9;text-align:center;margin:16px 0 0">نسخة تجريبية: الحساب يعمل على هذا الجهاز والمتصفح فقط. لا تستخدم كلمة مرور مهمة قبل ربط نظام تسجيل دخول آمن.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <section class="footer-whatsapp" aria-label="الانضمام إلى مجموعة تيم الشبح على واتساب">
+    <div class="footer-wa-icon" aria-hidden="true">👻</div>
+    <div class="footer-wa-copy">
+      <small>GHOST TEAM COMMUNITY</small>
+      <h3>انضم إلى تيم الشبح على واتساب</h3>
+      <p>مجتمعنا يجمعنا، والمعرفة تقوّينا. انضم إلينا وشارك أفكارك وتعلّم معانا؛ فكل عضو يضيف للفريق قوة وخبرة جديدة.</p>
+      <a class="footer-wa-button" href="https://chat.whatsapp.com/EUVlIekIuNV7AGn9gClq2N?s=sw&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">✆</span> انضم إلى المجموعة عبر واتساب
+      </a>
+    </div>
+  </section>
+  <div class="footer-meta"><span>© 2026 جميع الحقوق محفوظة — تيم الشبح</span><strong>GHOST TEAM 👻</strong><span>معاً نصنع الفرق 💜</span></div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <button class="welcome-close" type="button" id="welcomeClose" aria-label="إغلاق">×</button>
+    <div class="welcome-mark">👻</div>
+    <small style="color:#c084fc;letter-spacing:1px">GHOST TEAM · الدعم المستمر</small>
+    <h2 id="welcomeTitle">أهلاً بك في تيم الشبح!</h2>
+    <p id="welcomeMessage">وجودك معنا بداية جديدة للتعلّم والإبداع. لا تتوقف عن المحاولة؛ كل خطوة صغيرة تصنع فرقاً.</p>
+    <div class="welcome-tip"><b>💡 نصيحة اليوم</b><br><span id="welcomeTip">تعلّم شيئاً جديداً كل يوم، وجرّب ما تتعلمه في بيئة آمنة وشارك معرفتك مع الآخرين.</span></div>
+    <button class="btn" type="button" id="welcomeGo">ابدأ رحلتك معنا 🚀</button>
+  </div>
+</div>
+
+<script>
+
+const supportMessages=[
+ {message:'لا تنتظر أن تصبح خبيراً حتى تبدأ؛ ابدأ بما تعرفه اليوم، وتعلّم شيئاً جديداً كل يوم. كل خطوة صغيرة تقرّبك من هدفك.',tip:'في البرمجة والأمن السيبراني، التعلّم المستمر والتجربة داخل بيئات قانونية وآمنة هما أساس التطور.'},
+ {message:'أخطاؤك ليست فشلاً؛ هي دروس تساعدك على فهم المشكلة بطريقة أفضل. حاول مرة أخرى ولا تتوقف.',tip:'عندما تواجه خطأ في الكود، اقرأ رسالة الخطأ، حدّد السطر، ثم اختبر حلاً واحداً في كل مرة.'},
+ {message:'لا تقارن بدايتك بإنجازات الآخرين. ركّز على تقدمك، وشارك معرفتك؛ فالمجتمع القوي يُبنى بالتعاون.',tip:'اكتب ملاحظاتك واحفظ الحلول التي تتعلمها، وشارك المصادر المفيدة مع أعضاء تيم الشبح.'},
+ {message:'خصص وقتاً ولو قصيراً للتعلم كل يوم. الاستمرار أهم من الحماس المؤقت.',tip:'احمِ حساباتك بكلمات مرور قوية ومختلفة، وفعّل المصادقة الثنائية، ولا تفتح الروابط المشبوهة.'},
+ {message:'فكرتك قد تكون بداية مشروع كبير. لا تخف من السؤال أو طلب المساعدة، فكل محترف كان مبتدئاً يوماً ما.',tip:'قبل نشر أي تحديث للموقع، احتفظ بنسخة احتياطية واختبر التغييرات حتى لا تتعطل خدمات الأعضاء.'}
+];
+
+// رسالة ترحيبية تلقائية من ركن الدعم المستمر عند دخول الزائر للموقع.
+(function showWelcomeOnEntry(){
+ const messages=[
+  ['وجودك معنا بداية جديدة للتعلّم والإبداع. لا تتوقف عن المحاولة؛ كل خطوة صغيرة تصنع فرقاً.','تعلّم شيئاً جديداً كل يوم، وجرّب ما تتعلمه في بيئة آمنة وشارك معرفتك مع الآخرين.'],
+  ['مرحباً بك بين أفراد تيم الشبح! لا تخف من البداية، فكل خبير كان يوماً مبتدئاً.','قسّم هدفك الكبير إلى مهام صغيرة، وأنجز كل يوم خطوة واحدة نحو هدفك.'],
+  ['أنت قادر على تطوير مهاراتك وصناعة شيء مميز. اسأل، جرّب، تعلّم، ثم ساعد غيرك.','في البرمجة، اقرأ رسالة الخطأ بهدوء واختبر حلاً واحداً في كل مرة؛ الصبر نصف الحل.'],
+  ['في تيم الشبح نتقدم بالتعاون وتبادل المعرفة. فكرتك ومشاركتك قد تلهم شخصاً آخر.','احمِ حساباتك بكلمات مرور قوية ومختلفة، وفعّل المصادقة الثنائية، وتجنب الروابط المجهولة.'],
+  ['لا تقارن رحلتك برحلة غيرك؛ قارن نفسك بما كنت عليه بالأمس، واستمر في التطور.','احتفظ بنسخة احتياطية من مشاريعك قبل التعديل، واختبر تحديثات الموقع قبل نشرها.']
+ ];
+ const chosen=messages[Math.floor(Math.random()*messages.length)];
+ document.getElementById('welcomeMessage').textContent=chosen[0];
+ document.getElementById('welcomeTip').textContent=chosen[1];
+ const overlay=document.getElementById('welcomeOverlay');
+ const close=()=>overlay.classList.remove('show');
+ document.getElementById('welcomeClose').addEventListener('click',close);
+ document.getElementById('welcomeGo').addEventListener('click',()=>{close();document.getElementById('support')?.scrollIntoView({behavior:'smooth'});});
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ window.addEventListener('DOMContentLoaded',()=>overlay.classList.add('show'));
+})();
+
+
+const securityTips=[
+ 'لا تستخدم شبكة واي فاي عامة لإجراء عمليات حساسة إلا مع اتصال موثوق، وتجنب حفظ كلمات المرور على أجهزة الآخرين.',
+ 'راجع أذونات التطبيقات واحذف ما لا تحتاجه، ولا تمنح الكاميرا والميكروفون والموقع إلا عند الضرورة.',
+ 'احتفظ بنسخة احتياطية من ملفاتك المهمة في مكان آمن، واختبر إمكانية استعادتها.',
+ 'لا تثبّت ملفات أو إضافات متصفح مجهولة، حتى لو وصلتك من شخص تعرفه؛ تحقّق من المصدر أولاً.',
+ 'إذا وصلك رمز تحقق لم تطلبه، لا تشاركه مع أحد وراجع أمان حسابك من التطبيق أو الموقع الرسمي.'
+];
+let securityTipIndex=-1;
+function nextSecurityTip(){securityTipIndex=(securityTipIndex+1)%securityTips.length;document.getElementById('securityExtra').textContent=securityTips[securityTipIndex];}
+
+let supportIndex=0;
+function nextSupportMessage(){supportIndex=(supportIndex+1)%supportMessages.length;document.getElementById('supportMessage').textContent=supportMessages[supportIndex].message;document.getElementById('supportTip').textContent=supportMessages[supportIndex].tip;}
+
+function demo(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');document.querySelector('nav').classList.remove('open')}));
+// نموذج تجريبي: يحفظ المشاركات على نفس الجهاز والمتصفح فقط إلى حين ربط قاعدة بيانات مشتركة.
+function setupCommunity(formId,inputId,listId,storageKey,label){
+ const form=document.getElementById(formId),input=document.getElementById(inputId),list=document.getElementById(listId);
+ // بعض الأقسام اختيارية؛ لا توقف بقية وظائف الموقع إذا لم يوجد نموذجها.
+ if(!form || !input || !list) return;
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){entries=[]}
+ function render(){entries.forEach(item=>{const card=document.createElement('div');card.className='community-entry';const who=document.createElement('small');who.textContent=item.label+' · '+item.date;const body=document.createElement('p');body.textContent=item.text;card.append(who,body);list.appendChild(card)})}
+ render();
+ form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const item={text:value,label:label,date:new Date().toLocaleString('ar')};entries.unshift(item);try{localStorage.setItem(storageKey,JSON.stringify(entries))}catch(err){}const card=document.createElement('div');card.className='community-entry';const who=document.createElement('small');who.textContent=item.label+' · '+item.date;const body=document.createElement('p');body.textContent=item.text;card.append(who,body);list.prepend(card);input.value='';demo('تمت إضافة مشاركتك على هذا الجهاز');});
+}
+setupCommunity('notesForm','noteText','notesList','ghostTeamNotes','عضو');
+setupCommunity('opinionsForm','opinionText','opinionsList','ghostTeamOpinions','عضو');
+
+// دردشة تجريبية: بيانات الأعضاء وحالاتهم محلية للعرض وليست حضوراً حقيقياً بين الأجهزة.
+const chatMembers={kali:{name:'كالي',avatar:'👻',status:'🟢 نشط الآن',welcome:'أهلاً بك في دردشة تيم الشبح 👋'},hussein:{name:'Hussein',avatar:'🐺',status:'🟢 نشط الآن',welcome:'السلام عليكم، كيف الحال؟'},engineer:{name:'المهندس',avatar:'💻',status:'آخر ظهور منذ ساعة',welcome:'مرحباً! هل تحتاج مساعدة تقنية؟'},darkking:{name:'Dark King',avatar:'🦊',status:'آخر ظهور أمس',welcome:'أهلاً يا بطل 👋'}};
+let activeChat='kali';let chatData={};try{chatData=JSON.parse(localStorage.getItem('ghostTeamChats')||'{}')||{}}catch(e){chatData={}}
+const chatInputEl=document.getElementById('chatInput');let typingTimer=null;
+function renderChat(){const member=chatMembers[activeChat];document.getElementById('activeChatName').textContent=member.name;document.getElementById('activeChatAvatar').textContent=member.avatar;const statusEl=document.getElementById('activeChatStatus');statusEl.textContent=chatInputEl.value.trim()?'أنت تكتب الآن…':member.status;statusEl.classList.toggle('typing-now',!!chatInputEl.value.trim());const box=document.getElementById('chatMessages');box.replaceChildren();const messages=chatData[activeChat]||[{text:member.welcome,from:'them',time:''}];messages.forEach(msg=>{const bubble=document.createElement('div');bubble.className='chat-bubble'+(msg.from==='me'?' mine':'');bubble.append(document.createTextNode(msg.text));if(msg.time){const time=document.createElement('small');time.textContent=msg.time;bubble.append(time)}box.append(bubble)});box.scrollTop=box.scrollHeight;document.querySelectorAll('.chat-person').forEach(btn=>btn.classList.toggle('active',btn.dataset.chat===activeChat))}
+document.querySelectorAll('.chat-person').forEach(btn=>btn.addEventListener('click',()=>{activeChat=btn.dataset.chat;chatInputEl.value='';renderChat()}));
+chatInputEl.addEventListener('input',()=>{clearTimeout(typingTimer);renderChat();typingTimer=setTimeout(()=>{document.getElementById('activeChatStatus').textContent=chatMembers[activeChat].status;document.getElementById('activeChatStatus').classList.remove('typing-now')},1400)});
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const value=chatInputEl.value.trim();if(!value)return;if(!chatData[activeChat])chatData[activeChat]=[];chatData[activeChat].push({text:value,from:'me',time:new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})});try{localStorage.setItem('ghostTeamChats',JSON.stringify(chatData))}catch(err){}chatInputEl.value='';clearTimeout(typingTimer);renderChat()});
+document.getElementById('chatSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.chat-person').forEach(btn=>{btn.style.display=btn.textContent.toLowerCase().includes(q)?'flex':'none'})});
+renderChat();
+
+// نظام نقاط مرتبط فعلياً بإجابات الأكاديمية، مع حفظ محلي على هذا الجهاز.
+let ghostPlayerName='';
+let ghostPoints=0;
+let completedQuizIds=[];
+let penalizedQuizIds=[];
+try {
+  ghostPoints=Math.max(0,Number(localStorage.getItem('ghostTeamPoints')||0)||0);
+  completedQuizIds=JSON.parse(localStorage.getItem('ghostTeamCompletedQuizzes')||'[]');
+  penalizedQuizIds=JSON.parse(localStorage.getItem('ghostTeamPenalizedQuizzes')||'[]');
+  if(!Array.isArray(completedQuizIds)) completedQuizIds=[];
+  if(!Array.isArray(penalizedQuizIds)) penalizedQuizIds=[];
+} catch(e) { ghostPoints=0; completedQuizIds=[]; penalizedQuizIds=[]; }
+function updateGhostPoints(){
+  const pointsEl=document.getElementById('myPoints');
+  const levelEl=document.getElementById('myLevel');
+  if(pointsEl) pointsEl.textContent=ghostPoints;
+  if(levelEl) levelEl.textContent=ghostPoints>=50?'أسطورة':ghostPoints>=20?'متقدم':ghostPoints>=5?'نشط':'مبتدئ';
+  if(typeof refreshGhostDashboard==='function') refreshGhostDashboard();
+}
+function awardQuizPoints(quizId){
+  if(completedQuizIds.includes(quizId)) return false;
+  ghostPoints+=5;
+  completedQuizIds.push(quizId);
+  try {
+    localStorage.setItem('ghostTeamPoints',String(ghostPoints));
+    localStorage.setItem('ghostTeamCompletedQuizzes',JSON.stringify(completedQuizIds));
+  } catch(e) {}
+  updateGhostPoints();
+  return true;
+}
+function penalizeWrongAnswer(quizId){
+  if(penalizedQuizIds.includes(quizId)) return false;
+  penalizedQuizIds.push(quizId);
+  ghostPoints=Math.max(0,ghostPoints-2);
+  try {
+    localStorage.setItem('ghostTeamPoints',String(ghostPoints));
+    localStorage.setItem('ghostTeamPenalizedQuizzes',JSON.stringify(penalizedQuizIds));
+  } catch(e) {}
+  updateGhostPoints();
+  return true;
+}
+const ghostQuizzes=[{"id":"academy-01","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما وظيفة عنوان IP؟","options":["تحديد عنوان الجهاز على الشبكة","زيادة سرعة الشاشة","حذف الملفات"],"correct":0,"explain":"عنوان IP يميز الجهاز منطقياً على الشبكة."},{"id":"academy-02","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما وظيفة جهاز الراوتر؟","options":["طباعة المستندات","توجيه البيانات بين الشبكات","تشغيل نظام التشغيل"],"correct":1,"explain":"الراوتر يوجه حزم البيانات بين الشبكات."},{"id":"academy-03","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ DNS؟","options":["نظام أسماء النطاقات","نوع من المعالجات","لغة برمجة"],"correct":0,"explain":"DNS يحول أسماء المواقع إلى عناوين IP."},{"id":"academy-04","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي بروتوكول ينشئ اتصالاً موثوقاً ويضمن ترتيب البيانات؟","options":["UDP","TCP","ARP"],"correct":1,"explain":"TCP يوفر اتصالاً موثوقاً وإعادة إرسال وترتيباً للبيانات."},{"id":"academy-05","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المنفذ الافتراضي الشائع لـ HTTPS؟","options":["21","80","443"],"correct":2,"explain":"HTTPS يستخدم المنفذ 443 افتراضياً."},{"id":"academy-06","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما وظيفة DHCP؟","options":["توزيع إعدادات IP تلقائياً","تشفير الملفات","فحص الفيروسات"],"correct":0,"explain":"DHCP يوزع عناوين IP وإعدادات الشبكة تلقائياً."},{"id":"academy-07","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الفرق الأساسي بين TCP وUDP؟","options":["UDP يضمن التسليم دائماً","TCP موثوق ويؤكد التسليم، وUDP أخف دون ضمان التسليم","لا يوجد فرق"],"correct":1,"explain":"TCP يركز على الاعتمادية، بينما UDP يقلل الحمل والزمن."},{"id":"academy-08","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما وظيفة ARP في شبكة IPv4 المحلية؟","options":["ربط عنوان IP بعنوان MAC","تشفير اتصال الويب","توزيع أسماء النطاقات"],"correct":0,"explain":"ARP يستعلم عن عنوان MAC المقابل لعنوان IPv4 محلي."},{"id":"academy-09","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الذي يميز قناع الشبكة الفرعية Subnet Mask؟","options":["يحدد جزء الشبكة وجزء المضيف من عنوان IP","يحدد كلمة مرور Wi-Fi","يحدد سرعة المعالج"],"correct":0,"explain":"القناع يحدد أي بتات من عنوان IP تمثل الشبكة."},{"id":"academy-10","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المتغير في البرمجة؟","options":["مكان لتخزين قيمة يمكن استخدامها وتغييرها","جهاز إدخال","نوع من الشبكات"],"correct":0,"explain":"المتغير اسم يشير إلى قيمة في الذاكرة."},{"id":"academy-11","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما فائدة جملة if؟","options":["تكرار بلا توقف","تنفيذ تعليمات حسب تحقق شرط","إيقاف الحاسوب"],"correct":1,"explain":"if تنفذ فرعاً من التعليمات عند تحقق الشرط."},{"id":"academy-12","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بالحَلْقة التكرارية؟","options":["تنفيذ مجموعة تعليمات عدة مرات","حذف البرنامج","تغيير لغة الجهاز"],"correct":0,"explain":"الحلقة تكرر التعليمات وفق شرط أو عدد محدد."},{"id":"academy-13","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما وظيفة الدالة Function؟","options":["تنظيم تعليمات قابلة لإعادة الاستخدام","زيادة حجم الصورة","توصيل الشبكة"],"correct":0,"explain":"الدالة تجمع خطوات لمهمة ويمكن استدعاؤها أكثر من مرة."},{"id":"academy-14","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما ناتج التعبير 7 % 3 في اللغات الشائعة؟","options":["1","2","3"],"correct":0,"explain":"باقي قسمة 7 على 3 يساوي 1."},{"id":"academy-15","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بالمصفوفة Array؟","options":["مجموعة عناصر مرتبة تحت اسم واحد","خطأ في النظام","ملف صوتي"],"correct":0,"explain":"المصفوفة تخزن مجموعة عناصر يمكن الوصول إليها بالفهرس."},{"id":"academy-16","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما التعقيد الزمني للبحث الثنائي في مصفوفة مرتبة؟","options":["O(n)","O(log n)","O(n²)"],"correct":1,"explain":"البحث الثنائي يقسم مجال البحث إلى النصف كل مرة."},{"id":"academy-17","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما فائدة معالجة الاستثناءات؟","options":["التعامل المنظم مع الأخطاء أثناء التشغيل","زيادة دقة الشاشة","تغيير عنوان IP"],"correct":0,"explain":"الاستثناءات تسمح باكتشاف الأخطاء والتعامل معها دون انهيار غير متحكم فيه."},{"id":"academy-18","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الفرق بين == و = في كثير من اللغات؟","options":["كلاهما للإسناد","== للمقارنة و= للإسناد","== للطباعة و= للحذف"],"correct":1,"explain":"عامل == يقارن القيم، بينما = يسند قيمة إلى متغير في لغات كثيرة."},{"id":"academy-19","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما أفضل تصرف عند وصول رابط مشبوه؟","options":["فتحه بسرعة","التحقق من المرسل والرابط وعدم إدخال بياناتك","إعادة إرساله للجميع"],"correct":1,"explain":"تحقق من المصدر ولا تدخل بياناتك في روابط غير موثوقة."},{"id":"academy-20","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] هل تشارك رمز التحقق لمرة واحدة OTP؟","options":["نعم مع أي شخص","لا، يبقى سرياً","أنشره في المجموعة"],"correct":1,"explain":"رمز OTP مثل كلمة المرور ولا يجب مشاركته."},{"id":"academy-21","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما فائدة المصادقة متعددة العوامل؟","options":["إضافة طبقة تحقق أخرى للحساب","إلغاء كلمة المرور دائماً","زيادة مساحة التخزين"],"correct":0,"explain":"تضيف عاملاً آخر يقلل خطر الدخول عند تسرب كلمة المرور."},{"id":"academy-22","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بالتصيد الاحتيالي؟","options":["رسائل أو مواقع تخدع المستخدم لسرقة معلوماته","تحديث نظام التشغيل","ضغط الملفات"],"correct":0,"explain":"التصيد ينتحل جهة موثوقة لخداع الضحية وكشف بياناته."},{"id":"academy-23","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] لماذا نثبت تحديثات الأمان؟","options":["لسد ثغرات وتحسين الحماية","لإبطاء الإنترنت","لحذف الحسابات"],"correct":0,"explain":"التحديثات تعالج ثغرات معروفة وتحسن أمان البرامج."},{"id":"academy-24","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بالتشفير؟","options":["تحويل البيانات لصيغة لا تقرأ دون مفتاح مناسب","حذف البيانات نهائياً","نسخ الملفات فقط"],"correct":0,"explain":"التشفير يحمي سرية البيانات بتحويلها إلى صيغة غير مقروءة دون فكها."},{"id":"academy-25","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما مبدأ أقل صلاحية Least Privilege؟","options":["منح الجميع صلاحيات المدير","منح المستخدم الحد الأدنى اللازم لعمله","منع كل المستخدمين دائماً"],"correct":1,"explain":"تقليل الصلاحيات يحد من أثر الاختراق أو الخطأ."},{"id":"academy-26","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الفرق بين التشفير والتجزئة Hashing؟","options":["التجزئة عادة أحادية الاتجاه، والتشفير قابل للفك بمفتاح","هما الشيء نفسه","التشفير لا يستخدم مفاتيح"],"correct":0,"explain":"التجزئة تنتج بصمة لا تستعاد عادة، أما التشفير فيمكن فكه بمفتاح."},{"id":"academy-27","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بثغرة Zero-day؟","options":["ثغرة مستغلة قبل توفر إصلاح معروف أو قبل علم الجهة المطورة بها","تحديث دوري","كلمة مرور منتهية"],"correct":0,"explain":"ثغرة اليوم الصفري قد تُستغل قبل صدور تصحيح لها."},{"id":"academy-28","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الهدف من اختبار الاختراق الأخلاقي؟","options":["اختبار الأنظمة بإذن لاكتشاف نقاط الضعف وإصلاحها","اختراق أنظمة الآخرين دون إذن","تعطيل الخدمات"],"correct":0,"explain":"اختبار الاختراق المصرح به يساعد على اكتشاف الثغرات ومعالجتها."},{"id":"academy-29","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] في نموذج OSI، أي طبقة مسؤولة عن التوجيه المنطقي؟","options":["طبقة الشبكة","طبقة العرض","الطبقة الفيزيائية"],"correct":0,"explain":"طبقة الشبكة هي الطبقة الثالثة وتتعامل مع التوجيه وعناوين IP."},{"id":"academy-30","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بالاستدعاء الذاتي Recursion؟","options":["أن تستدعي الدالة نفسها مع شرط توقف","أن تعمل الدالة بلا ذاكرة","أن تستدعي نظام التشغيل فقط"],"correct":0,"explain":"الاستدعاء الذاتي يحل المشكلة بتجزئتها إلى حالات أصغر مع شرط أساس."},{"id":"academy-031","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بالشبكة المحلية LAN؟","options":["شبكة ضمن نطاق محدود مثل مبنى","شبكة عالمية","برنامج للرسم"],"correct":0,"explain":"LAN تربط أجهزة ضمن مساحة جغرافية صغيرة."},{"id":"academy-032","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي جهاز يربط عدة أجهزة داخل شبكة محلية؟","options":["مبدّل Switch","ماسح ضوئي","سماعة"],"correct":0,"explain":"المبدّل يربط الأجهزة ويوجه الإطارات داخل الشبكة المحلية."},{"id":"academy-033","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما وظيفة عنوان MAC؟","options":["معرّف لواجهة الشبكة","اسم موقع إلكتروني","كلمة مرور الراوتر"],"correct":0,"explain":"عنوان MAC معرّف لواجهة اتصال بالشبكة."},{"id":"academy-034","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي مما يلي وسيلة اتصال لاسلكية؟","options":["Wi‑Fi","كابل HDMI","USB"],"correct":0,"explain":"Wi‑Fi تقنية اتصال شبكي لاسلكي."},{"id":"academy-035","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ماذا تعني WWW؟","options":["الشبكة العالمية للويب","ذاكرة الحاسوب","نظام تشغيل"],"correct":0,"explain":"WWW اختصار للشبكة العالمية للويب."},{"id":"academy-036","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما وظيفة الأمر ping غالباً؟","options":["اختبار إمكانية الوصول وزمن الاستجابة","تغيير كلمة المرور","ضغط الملفات"],"correct":0,"explain":"ping يرسل رسائل اختبار لقياس الوصول وزمن الاستجابة."},{"id":"academy-037","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي طبقة في نموذج OSI تتعامل مع عناوين IP؟","options":["طبقة الشبكة","طبقة الجلسة","الطبقة الفيزيائية"],"correct":0,"explain":"طبقة الشبكة هي المسؤولة عن العنونة المنطقية والتوجيه."},{"id":"academy-038","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما وظيفة NAT في الراوتر؟","options":["ترجمة عناوين الشبكة","تشفير القرص الصلب","إنشاء صفحات الويب"],"correct":0,"explain":"NAT يترجم عناوين IP بين الشبكات."},{"id":"academy-039","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي عنوان من التالي عنوان IPv4 خاص؟","options":["192.168.1.10","8.8.8.8","1.1.1.1"],"correct":0,"explain":"النطاق 192.168.0.0 إلى 192.168.255.255 خاص."},{"id":"academy-040","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بعرض النطاق Bandwidth؟","options":["سعة نقل البيانات خلال مدة","عدد ملفات الجهاز","قوة كلمة المرور"],"correct":0,"explain":"عرض النطاق يعبّر عن سعة نقل البيانات."},{"id":"academy-041","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي بروتوكول يستخدم عادة لإرسال البريد الإلكتروني؟","options":["SMTP","FTP","ARP"],"correct":0,"explain":"SMTP يستخدم لإرسال البريد الإلكتروني."},{"id":"academy-042","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما فائدة VLAN؟","options":["تقسيم الشبكة منطقياً إلى شبكات منفصلة","زيادة حجم الشاشة","استبدال نظام التشغيل"],"correct":0,"explain":"VLAN تقسم الشبكة المنطقية وتحسن الإدارة والعزل."},{"id":"academy-043","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما القناع المكافئ للبادئة /24 في IPv4؟","options":["255.255.255.0","255.255.0.0","255.0.0.0"],"correct":0,"explain":"البادئة /24 تعني 24 بت للشبكة، وقناعها 255.255.255.0."},{"id":"academy-044","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما عدد عناوين IPv4 الكلي في شبكة /26؟","options":["64","32","128"],"correct":0,"explain":"يتبقى 6 بت للمضيفين؛ 2⁶ يساوي 64 عنواناً."},{"id":"academy-045","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما البروتوكول الذي يوزع عناوين IP تلقائياً؟","options":["DHCP","DNS","SSH"],"correct":0,"explain":"DHCP يوزع إعدادات العناوين تلقائياً."},{"id":"academy-046","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي بروتوكول آمن يُستخدم للدخول البعيد إلى الخوادم؟","options":["SSH","Telnet","HTTP"],"correct":0,"explain":"SSH يوفر جلسة اتصال وإدارة بعيدة مشفرة."},{"id":"academy-047","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما وظيفة جدول التوجيه Routing Table؟","options":["تحديد المسار المناسب للحزم","تخزين كلمات المرور","تسجيل أسماء المستخدمين فقط"],"correct":0,"explain":"جدول التوجيه يحدد الوجهة والقفزة التالية للحزم."},{"id":"academy-048","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ MTU؟","options":["أكبر وحدة نقل يمكن إرسالها عبر وصلة","سرعة المعالج","عدد المستخدمين"],"correct":0,"explain":"MTU يحدد الحد الأقصى لحجم وحدة النقل على الوصلة."},{"id":"academy-049","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي سجل DNS يربط الاسم بعنوان IPv6؟","options":["AAAA","A","MX"],"correct":0,"explain":"سجل AAAA يربط اسم النطاق بعنوان IPv6."},{"id":"academy-050","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما وظيفة بروتوكول ICMP؟","options":["رسائل التحكم والتشخيص في الشبكات","نقل صفحات HTML","إرسال البريد"],"correct":0,"explain":"ICMP يستخدم للتقارير التشخيصية وأخطاء الشبكة."},{"id":"academy-051","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما معنى Default Gateway؟","options":["البوابة التي ترسل إليها الحركة خارج الشبكة المحلية","عنوان جهاز الطباعة","خادم تخزين الصور"],"correct":0,"explain":"البوابة الافتراضية توجه الحركة إلى شبكات أخرى."},{"id":"academy-052","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي منفذ افتراضي يستخدمه DNS غالباً؟","options":["53","25","110"],"correct":0,"explain":"DNS يستخدم المنفذ 53 عبر UDP أو TCP."},{"id":"academy-053","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الفرق بين HTTP وHTTPS؟","options":["HTTPS يضيف حماية TLS للاتصال","HTTP أسرع دائماً","لا فرق بينهما"],"correct":0,"explain":"HTTPS يحمي الاتصال باستخدام TLS."},{"id":"academy-054","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بمزوّد خدمة الإنترنت ISP؟","options":["شركة توفر الاتصال بالإنترنت","برنامج مضاد فيروسات","نوع من الكابلات"],"correct":0,"explain":"ISP جهة تقدم خدمة الوصول إلى الإنترنت."},{"id":"academy-055","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما وظيفة نقطة الوصول Access Point؟","options":["توفير اتصال لاسلكي بالشبكة","تبريد المعالج","تخزين النسخ الاحتياطية"],"correct":0,"explain":"نقطة الوصول تربط الأجهزة اللاسلكية بالشبكة."},{"id":"academy-056","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي تقنية تقسم البيانات إلى حزم عند النقل؟","options":["Packet Switching","Screen Sharing","Formatting"],"correct":0,"explain":"تبديل الحزم يقسم البيانات إلى حزم تنقل عبر الشبكة."},{"id":"academy-057","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما فائدة بروتوكول NTP؟","options":["مزامنة الوقت بين الأجهزة","توزيع عناوين IP","تشفير كلمات المرور"],"correct":0,"explain":"NTP يزامن ساعات الأجهزة عبر الشبكة."},{"id":"academy-058","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي نطاق IPv4 يستخدم للعنوان المحلي الذاتي عند فشل DHCP؟","options":["169.254.0.0/16","127.0.0.0/8","224.0.0.0/4"],"correct":0,"explain":"العناوين 169.254/16 تستخدم عادة للعنونة الذاتية المحلية."},{"id":"academy-059","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ ثلاثية المصافحة في TCP؟","options":["SYN ثم SYN-ACK ثم ACK","GET ثم POST ثم PUT","DNS ثم DHCP ثم ARP"],"correct":0,"explain":"إنشاء اتصال TCP يبدأ بثلاث رسائل SYN وSYN-ACK وACK."},{"id":"academy-060","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي نوع توجيه يتعلم المسارات تلقائياً من الموجّهات الأخرى؟","options":["التوجيه الديناميكي","التوجيه الثابت فقط","تبديل الملفات"],"correct":0,"explain":"التوجيه الديناميكي يتبادل معلومات المسارات باستخدام بروتوكولات توجيه."},{"id":"academy-061","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما فائدة تقسيم الشبكة إلى Subnets؟","options":["تنظيم العناوين وتقليل نطاق البث","زيادة دقة الشاشة","تسريع كتابة البرامج"],"correct":0,"explain":"التقسيم يحسن الإدارة ويحد من نطاقات البث."},{"id":"academy-062","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بنوع البيانات String؟","options":["نص أو سلسلة أحرف","عدد صحيح فقط","قيمة منطقية فقط"],"correct":0,"explain":"String يمثل النصوص وسلاسل الأحرف."},{"id":"academy-063","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما القيمتان الشائعتان للنوع Boolean؟","options":["صحيح وخطأ","كبير وصغير","موجب وسالب"],"correct":0,"explain":"Boolean يمثل حالتين منطقيتين: true وfalse."},{"id":"academy-064","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما وظيفة أمر الطباعة في البرنامج؟","options":["عرض ناتج أو رسالة","حذف الذاكرة","الاتصال بالراوتر"],"correct":0,"explain":"أمر الطباعة يعرض النص أو القيم للمستخدم."},{"id":"academy-065","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بالخوارزمية؟","options":["خطوات مرتبة لحل مشكلة","لغة لتصميم الصور","قطعة من الحاسوب"],"correct":0,"explain":"الخوارزمية سلسلة خطوات واضحة لحل مسألة."},{"id":"academy-066","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي رمز يستخدم غالباً للتعليق بسطر في JavaScript؟","options":["//","##","**"],"correct":0,"explain":"الرمز // يبدأ تعليقاً أحادي السطر في JavaScript."},{"id":"academy-067","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما ناتج 5 + 2 * 3 وفق أولوية العمليات؟","options":["11","21","15"],"correct":0,"explain":"الضرب يسبق الجمع؛ 5 + 6 = 11."},{"id":"academy-068","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما فائدة الحلقة for غالباً؟","options":["تكرار التعليمات وفق عدّاد أو تسلسل","تعريف لون الصفحة","تشفير قاعدة البيانات"],"correct":0,"explain":"for مناسبة للتكرار عبر عدد أو مجموعة عناصر."},{"id":"academy-069","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بالمعامل Parameter في الدالة؟","options":["قيمة تستقبلها الدالة عند استدعائها","اسم ملف النظام","نوع من قواعد البيانات"],"correct":0,"explain":"المعامل يحدد مدخلاً تستقبله الدالة."},{"id":"academy-070","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الفرق بين Syntax Error وLogic Error؟","options":["الأول مخالفة قواعد اللغة والثاني خطأ في منطق الحل","لا فرق","الأول خطأ في الشاشة فقط"],"correct":0,"explain":"خطأ الصياغة يمنع فهم الكود، والمنطقي يعطي نتيجة غير صحيحة."},{"id":"academy-071","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما فائدة Git؟","options":["تتبع تغييرات الملفات وإدارة الإصدارات","تشغيل الألعاب","زيادة سرعة الإنترنت"],"correct":0,"explain":"Git نظام لإدارة الإصدارات وتتبع التغييرات."},{"id":"academy-072","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ API؟","options":["واجهة تتيح للبرامج التواصل","نوع من الذاكرة","لغة تنسيق صفحات"],"correct":0,"explain":"API تحدد طريقة تفاعل البرامج والخدمات."},{"id":"academy-073","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما وظيفة JSON غالباً؟","options":["تنسيق لتبادل البيانات","بروتوكول توجيه","نظام ملفات"],"correct":0,"explain":"JSON صيغة نصية شائعة لتمثيل وتبادل البيانات."},{"id":"academy-074","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما التعقيد الزمني للبحث الخطي في أسوأ حالة؟","options":["O(n)","O(log n)","O(1)"],"correct":0,"explain":"قد يفحص البحث الخطي جميع العناصر وعددها n."},{"id":"academy-075","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما مبدأ Encapsulation في البرمجة الكائنية؟","options":["جمع البيانات والسلوك والتحكم في الوصول إليها","تشغيل عدة أنظمة","ضغط الملفات"],"correct":0,"explain":"التغليف يجمع الحالة والسلوك ويضبط الوصول إلى التفاصيل."},{"id":"academy-076","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الفرق بين Stack وQueue؟","options":["Stack آخر داخل أول خارج، وQueue أول داخل أول خارج","كلاهما يعمل بالطريقة نفسها","Queue لا يخزن بيانات"],"correct":0,"explain":"المكدس LIFO والطابور FIFO."},{"id":"academy-077","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Big O؟","options":["وصف نمو استهلاك الموارد مع حجم المدخلات","لغة برمجة","نوع من قواعد البيانات"],"correct":0,"explain":"Big O يصف معدل نمو الزمن أو الذاكرة مع حجم الإدخال."},{"id":"academy-078","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما فائدة الاختبارات الوحدوية Unit Tests؟","options":["اختبار وحدات صغيرة من الكود بشكل مستقل","اختبار سرعة الإنترنت","تشفير الملفات"],"correct":0,"explain":"تتحقق الاختبارات الوحدوية من سلوك أجزاء صغيرة من البرنامج."},{"id":"academy-079","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بقاعدة البيانات العلائقية؟","options":["بيانات منظمة في جداول مترابطة","ملفات صوتية فقط","ذاكرة مؤقتة للمعالج"],"correct":0,"explain":"قاعدة البيانات العلائقية تنظم البيانات في جداول وروابط بينها."},{"id":"academy-080","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما وظيفة المفتاح الأساسي Primary Key؟","options":["تمييز كل سجل بقيمة فريدة","تشفير كل الأعمدة","ترتيب الصور"],"correct":0,"explain":"المفتاح الأساسي يعرّف كل صف بشكل فريد."},{"id":"academy-081","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بالـ Race Condition؟","options":["نتيجة تعتمد على ترتيب توقيت تنفيذ عمليات متزامنة","خطأ إملائي","انقطاع الكهرباء"],"correct":0,"explain":"تحدث عندما تتنافس عمليات على حالة مشتركة وتتأثر النتيجة بالتوقيت."},{"id":"academy-082","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما فائدة المتغير الثابت const في JavaScript؟","options":["تعريف ربط لا يعاد إسناده","إنشاء حلقة تكرار","حذف متغيرات الصفحة"],"correct":0,"explain":"const يمنع إعادة إسناد المتغير، مع بقاء محتوى الكائن قابلاً للتغيير."},{"id":"academy-083","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي مما يلي لغة تستخدم لتنسيق صفحات الويب؟","options":["CSS","SQL","Python فقط"],"correct":0,"explain":"CSS تتحكم في مظهر وتنسيق صفحات الويب."},{"id":"academy-084","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما وظيفة SQL؟","options":["إدارة والاستعلام عن قواعد البيانات العلائقية","رسم الصور المتجهة","إدارة عناوين الشبكة"],"correct":0,"explain":"SQL تستخدم لإنشاء البيانات والاستعلام عنها وتعديلها في قواعد البيانات."},{"id":"academy-085","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بالـ Loop Infinite؟","options":["حلقة لا تصل إلى شرط توقف","دالة تعيد قيمة","متغير ثابت"],"correct":0,"explain":"الحلقة اللانهائية تستمر لأن شرط الإنهاء لا يتحقق."},{"id":"academy-086","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بعملية الإدخال Input؟","options":["استقبال بيانات إلى البرنامج","عرض النتائج فقط","إيقاف البرنامج"],"correct":0,"explain":"الإدخال هو البيانات التي يستقبلها البرنامج من المستخدم أو مصدر آخر."},{"id":"academy-087","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما وظيفة return داخل الدالة؟","options":["إرجاع قيمة وإنهاء تنفيذ الدالة عادة","بدء حلقة جديدة دائماً","حذف الدالة"],"correct":0,"explain":"return يعيد نتيجة من الدالة وينهي تنفيذها."},{"id":"academy-088","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما فائدة مبدأ DRY في تصميم البرامج؟","options":["تجنب تكرار المنطق أو الشيفرة","تكرار كل الأوامر","منع استخدام الدوال"],"correct":0,"explain":"DRY تعني لا تكرر نفسك، لتقليل التكرار وتسهيل الصيانة."},{"id":"academy-089","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بالـ Deadlock؟","options":["تعطل تقدم عمليات بسبب انتظار متبادل للموارد","تسارع البرنامج","خطأ في اسم متغير"],"correct":0,"explain":"الجمود يحدث عندما تنتظر عمليات بعضها بعضاً دون تقدم."},{"id":"academy-090","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الفرق بين Compiler وInterpreter بصورة عامة؟","options":["المترجم يحول البرنامج قبل التشغيل غالباً والمفسر ينفذ التعليمات أثناء التفسير","لا فرق إطلاقاً","المفسر جهاز إدخال"],"correct":0,"explain":"المترجم ينتج عادة برنامجاً أو تمثيلاً مترجماً، والمفسر ينفذ أثناء التفسير."},{"id":"academy-091","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما فائدة التعامل مع Git Branch؟","options":["تطوير ميزة بمعزل عن الفرع الرئيسي","حذف سجل المشروع","تغيير لغة البرمجة"],"correct":0,"explain":"الفروع تسمح بتطوير التغييرات واختبارها بشكل مستقل."},{"id":"academy-092","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بالبرمجيات الخبيثة Malware؟","options":["برامج صممت لإلحاق الضرر أو تنفيذ نشاط ضار","برامج تحرير النصوص","تحديثات رسمية"],"correct":0,"explain":"Malware اسم عام للبرامج ذات السلوك الضار."},{"id":"academy-093","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] لماذا لا يُنصح باستخدام كلمة مرور واحدة لكل الحسابات؟","options":["لأن تسربها يعرّض حسابات متعددة للخطر","لأنها تبطئ الجهاز","لأنها تمنع التحديثات"],"correct":0,"explain":"إعادة الاستخدام تجعل اختراق حساب واحد خطراً على بقية الحسابات."},{"id":"academy-094","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما فائدة النسخ الاحتياطي؟","options":["استعادة البيانات عند فقدانها أو تلفها","زيادة سرعة المعالج","منع كل أنواع الاختراق"],"correct":0,"explain":"النسخ الاحتياطي يساعد على استرجاع البيانات بعد الحوادث."},{"id":"academy-095","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بالهندسة الاجتماعية؟","options":["خداع الأشخاص لدفعهم لكشف معلومات أو تنفيذ فعل","تحديث الشبكات","ضغط الصور"],"correct":0,"explain":"الهندسة الاجتماعية تستغل الثقة والسلوك البشري."},{"id":"academy-096","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما التصرف الأفضل عند استخدام شبكة Wi‑Fi عامة؟","options":["تجنب المعاملات الحساسة واستخدام اتصال آمن موثوق","مشاركة كلمات المرور","إيقاف التحديثات دائماً"],"correct":0,"explain":"الشبكات العامة قد تكون غير موثوقة؛ احمِ بياناتك واتصالاتك."},{"id":"academy-097","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما وظيفة جدار الحماية Firewall؟","options":["مراقبة حركة الشبكة والسماح أو الحظر وفق قواعد","تنظيف الشاشة","إنشاء كلمات مرور تلقائياً فقط"],"correct":0,"explain":"جدار الحماية يطبق قواعد على حركة المرور الشبكية."},{"id":"academy-098","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بمبدأ CIA في أمن المعلومات؟","options":["السرية والسلامة والتوافر","التحكم والإنترنت والتطبيقات","التشفير والنسخ والطباعة"],"correct":0,"explain":"CIA تعني Confidentiality وIntegrity وAvailability."},{"id":"academy-099","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بالتصحيح الأمني Patch؟","options":["تحديث يعالج خللاً أو ثغرة","نسخة احتياطية فقط","كلمة مرور مؤقتة"],"correct":0,"explain":"التصحيحات تسد ثغرات أو تعالج أخطاء في البرمجيات."},{"id":"academy-100","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] لماذا تُستخدم Salt عند تخزين كلمات المرور؟","options":["لجعل تجزئات كلمات المرور أكثر مقاومة لهجمات الجداول المسبقة","لفك كلمة المرور","لمشاركة كلمة المرور"],"correct":0,"explain":"القيمة العشوائية الفريدة تصعّب استخدام جداول التجزئة المسبقة."},{"id":"academy-101","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بهجوم Brute Force؟","options":["تجربة احتمالات كثيرة حتى العثور على كلمة المرور","إرسال تحديثات رسمية","تشفير القرص"],"correct":0,"explain":"الهجوم يجرب كلمات مرور أو مفاتيح عديدة بصورة آلية."},{"id":"academy-102","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما وظيفة نظام IDS؟","options":["اكتشاف الأنشطة أو المحاولات المشبوهة","توزيع عناوين IP","إنشاء مواقع"],"correct":0,"explain":"IDS يراقب الأحداث ويكشف مؤشرات النشاط غير المعتاد."},{"id":"academy-103","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بمبدأ Zero Trust؟","options":["عدم منح الثقة تلقائياً والتحقق المستمر من الوصول","السماح للجميع داخل الشبكة","إلغاء المصادقة"],"correct":0,"explain":"Zero Trust يعتمد التحقق الصريح وأقل صلاحية."},{"id":"academy-104","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الفرق بين IDS وIPS؟","options":["IDS يكشف وينبه، وIPS يمكنه منع الحركة الضارة","كلاهما يخزن الملفات","IPS لا يراقب الشبكة"],"correct":0,"explain":"IDS يكتشف، بينما IPS يستطيع اتخاذ إجراء لمنع النشاط."},{"id":"academy-105","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بثغرة SQL Injection؟","options":["إدخال أوامر SQL عبر مدخلات غير محمية","إغراق الشبكة بحزم فقط","سرقة جهاز مادياً"],"correct":0,"explain":"تحدث عندما تُدمج مدخلات غير موثوقة في استعلام SQL دون حماية مناسبة."},{"id":"academy-106","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما أفضل دفاع أساسي ضد SQL Injection؟","options":["الاستعلامات المعلّمة Parameterized Queries","إخفاء اسم قاعدة البيانات فقط","زيادة طول الصفحة"],"correct":0,"explain":"الاستعلامات المعلّمة تفصل البيانات عن أوامر SQL."},{"id":"academy-107","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بهجوم XSS؟","options":["حقن شيفرة نصية خبيثة تعمل في متصفح المستخدم","تخمين عنوان IP","تعطيل لوحة المفاتيح"],"correct":0,"explain":"XSS يسمح بتنفيذ شيفرة غير موثوقة ضمن صفحات يراها المستخدم."},{"id":"academy-108","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الهدف من مبدأ Defense in Depth؟","options":["استخدام طبقات حماية متعددة","الاعتماد على كلمة مرور واحدة","إلغاء المراقبة"],"correct":0,"explain":"الدفاع متعدد الطبقات يقلل الاعتماد على وسيلة واحدة."},{"id":"academy-109","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بإدارة الثغرات Vulnerability Management؟","options":["اكتشاف الثغرات وتقييمها وترتيبها ومعالجتها باستمرار","تغيير ألوان الموقع","حذف سجلات النظام"],"correct":0,"explain":"هي عملية مستمرة لإدارة المخاطر الأمنية ومعالجة الثغرات."},{"id":"academy-110","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما فائدة سجل الأحداث Logs في الاستجابة للحوادث؟","options":["إعادة بناء التسلسل الزمني والتحقيق في النشاط","زيادة مساحة الشاشة","منع الحاجة للنسخ الاحتياطي"],"correct":0,"explain":"السجلات تساعد المحققين على فهم ما حدث ومتى."},{"id":"academy-111","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ MITM؟","options":["اعتراض الاتصال بين طرفين أو التلاعب به","نسخ ملفات احتياطية","تحديث نظام التشغيل"],"correct":0,"explain":"هجوم الرجل في الوسط يتدخل في الاتصال بين طرفين."},{"id":"academy-112","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما معنى التحقق بخطوتين؟","options":["استخدام خطوتين لإثبات الهوية","كتابة كلمة المرور مرتين في نفس الخانة","فتح حسابين"],"correct":0,"explain":"التحقق بخطوتين يضيف خطوة تحقق ثانية للحساب."},{"id":"academy-113","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بالتشفير من طرف إلى طرف؟","options":["لا يفك الرسالة إلا طرفا الاتصال المقصودان","كل وسيط يقرأ الرسالة","الرسالة بلا تشفير"],"correct":0,"explain":"يكون محتوى الرسالة مقروءاً للأطراف النهائية فقط."},{"id":"academy-114","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما وظيفة شهادة TLS؟","options":["المساعدة في توثيق هوية الخادم وإنشاء اتصال مشفر","زيادة سعة القرص","توزيع كلمات المرور"],"correct":0,"explain":"شهادات TLS تساعد على توثيق الخادم وإقامة اتصال مشفر."},{"id":"academy-115","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بمبدأ Need to Know؟","options":["الوصول للمعلومات التي يحتاجها الشخص لمهمته فقط","إتاحة كل الملفات للجميع","حذف كل المعلومات"],"correct":0,"explain":"يقيد الاطلاع على المعلومات بما يلزم لأداء المهمة."},{"id":"academy-116","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما هو هجوم CSRF؟","options":["إجبار متصفح مستخدم موثّق على إرسال طلب غير مقصود","سرقة الجهاز من المكتب","تخمين كلمة مرور Wi‑Fi"],"correct":0,"explain":"CSRF يستغل جلسة المستخدم لإرسال طلبات لم يقصدها."},{"id":"academy-117","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما وسيلة شائعة لتقليل خطر CSRF؟","options":["رموز مكافحة CSRF والتحقق من الطلبات","تعطيل النسخ الاحتياطي","استخدام صور أصغر"],"correct":0,"explain":"الرموز والتحقق من مصدر الطلب من وسائل الحماية الشائعة."},{"id":"academy-118","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بتحليل البرمجيات الخبيثة في بيئة معزولة؟","options":["فحصها في Sandbox للحد من تأثيرها","تشغيلها على جهاز العمل الأساسي","إرسالها للأصدقاء"],"correct":0,"explain":"البيئة المعزولة تحد من تأثير العينة أثناء التحليل."},{"id":"academy-119","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بالتصنيف الأمني للبيانات؟","options":["تحديد حساسية البيانات ومتطلبات حمايتها","ترتيب الملفات حسب الاسم","ضغط الصور"],"correct":0,"explain":"التصنيف يحدد مستوى الحماية المناسب لكل نوع بيانات."},{"id":"academy-120","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما وظيفة خطة الاستجابة للحوادث؟","options":["تحديد الأدوار والخطوات لاحتواء الحادث والتعافي","زيادة سرعة الإنترنت","إنشاء حسابات تواصل"],"correct":0,"explain":"الخطة تنظم الكشف والاحتواء والاستئصال والتعافي والتعلم."},{"id":"academy-121","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود باختبار الاختراق ضمن النطاق Scope؟","options":["اختبار مصرح به للأصول المحددة فقط","اختبار أي موقع على الإنترنت","تجربة كلمات مرور عشوائية على الآخرين"],"correct":0,"explain":"النطاق يحدد الأنظمة والأنشطة المصرح باختبارها."},{"id":"academy-122","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ نموذج OSI؟","options":["نموذج مرجعي يقسم الاتصال الشبكي إلى سبع طبقات","آليات لإعطاء أنواع معينة من حركة المرور أولوية","تبادل معلومات المسارات تلقائياً بين الموجّهات"],"correct":0,"explain":"يساعد على فهم وظائف الاتصال وتشخيص الأعطال"},{"id":"academy-123","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي وصف يعبّر بدقة عن طبقة النقل؟","options":["ترجمة عناوين IP بين نطاقات مختلفة","عنوان يستخدم لاختبار مكدس الشبكة على الجهاز نفسه","الطبقة التي توفر الاتصال بين التطبيقات باستخدام TCP أو UDP"],"correct":2,"explain":"تدير نقل البيانات بين طرفي الاتصال"},{"id":"academy-124","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما الوظيفة أو الفكرة الأساسية في طبقة التطبيق؟","options":["الموجّه الذي يرسل إليه الجهاز الحزم المتجهة خارج شبكته","بروتوكول لمزامنة الوقت بين الأجهزة","الطبقة التي تقدم بروتوكولات وخدمات تستخدمها التطبيقات"],"correct":2,"explain":"تضم بروتوكولات مثل HTTP وDNS وSMTP"},{"id":"academy-125","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ طبقة ربط البيانات؟","options":["قيمة تحد من عمر الحزمة أو عدد قفزاتها","آليات لإعطاء أنواع معينة من حركة المرور أولوية","الطبقة التي تنقل الإطارات داخل الوصلة المحلية"],"correct":2,"explain":"تتعامل مع عناوين MAC وكشف أخطاء الإطار"},{"id":"academy-126","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي وصف يعبّر بدقة عن الطبقة الفيزيائية؟","options":["بروتوكول نقل ملفات يعمل عبر SSH","الطبقة التي تنقل البتات كإشارات عبر الوسط","بروتوكول رسائل للتحكم والتشخيص في IP"],"correct":1,"explain":"تتعامل مع الكابلات والإشارات والموصلات"},{"id":"academy-127","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما الوظيفة أو الفكرة الأساسية في IPv4؟","options":["نظام عناوين بطول 32 بت","الطبقة التي تنقل البتات كإشارات عبر الوسط","ترجمة العناوين مع أرقام المنافذ"],"correct":0,"explain":"يكتب عادة بأربع خانات عشرية مفصولة بنقاط"},{"id":"academy-128","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ IPv6؟","options":["المنفذ الافتراضي التقليدي لإرسال البريد عبر SMTP","الطبقة التي تنقل البتات كإشارات عبر الوسط","نظام عناوين بطول 128 بت"],"correct":2,"explain":"صمم لتوفير مساحة عناوين أكبر"},{"id":"academy-129","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي وصف يعبّر بدقة عن عنوان البث Broadcast؟","options":["عنوان يرسل البيانات إلى جميع الأجهزة ضمن نطاق البث","بروتوكول توجيه داخلي يعتمد حالة الوصلة","بروتوكول تقليدي لنقل الملفات"],"correct":0,"explain":"يستخدم لإيصال الرسالة إلى كل مضيف في الشبكة المحلية"},{"id":"academy-130","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما الوظيفة أو الفكرة الأساسية في عنوان Loopback؟","options":["نمط يسمح بالإرسال والاستقبال في الوقت نفسه","عنوان يستخدم لاختبار مكدس الشبكة على الجهاز نفسه","أداة تعرض القفزات التي تمر بها الحزم نحو الوجهة"],"correct":1,"explain":"العنوان الشائع في IPv4 هو 127.0.0.1"},{"id":"academy-131","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ البوابة الافتراضية؟","options":["بروتوكول بسيط لنقل الملفات دون آليات مصادقة قوية","الموجّه الذي يرسل إليه الجهاز الحزم المتجهة خارج شبكته","ترجمة العناوين مع أرقام المنافذ"],"correct":1,"explain":"تسمح بالوصول إلى شبكات أخرى"},{"id":"academy-132","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي وصف يعبّر بدقة عن قناع الشبكة؟","options":["بروتوكول توجيه لتبادل المسارات بين الأنظمة المستقلة","تقسيم شبكة أكبر إلى شبكات منطقية أصغر","قيمة تحدد جزء الشبكة وجزء المضيف من عنوان IPv4"],"correct":2,"explain":"يستخدم مع العنوان لتحديد الشبكة الفرعية"},{"id":"academy-133","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما الوظيفة أو الفكرة الأساسية في CIDR؟","options":["بروتوكول نقل ملفات يعمل عبر SSH","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة","تقسيم منطقي لشبكة محلية إلى نطاقات منفصلة"],"correct":1,"explain":"مثل ‎/24 لتحديد عدد بتات الشبكة"},{"id":"academy-134","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما المقصود بـ الشبكة الفرعية Subnet؟","options":["أداة تعرض القفزات التي تمر بها الحزم نحو الوجهة","المنفذ الشائع لاستعلامات DNS","تقسيم شبكة أكبر إلى شبكات منطقية أصغر"],"correct":2,"explain":"يساعد على تنظيم العناوين وتقليل نطاق البث"},{"id":"academy-135","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] أي وصف يعبّر بدقة عن NAT؟","options":["شبكة شخصية قصيرة المدى حول المستخدم","ترجمة عناوين IP بين نطاقات مختلفة","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة"],"correct":1,"explain":"يسمح لعدة أجهزة بمشاركة عنوان عام في الاستخدام الشائع"},{"id":"academy-136","category":"الشبكات","difficulty":"سهل","question":"[الشبكات — سهل] ما الوظيفة أو الفكرة الأساسية في PAT؟","options":["ترجمة العناوين مع أرقام المنافذ","عنوان يرسل البيانات إلى جميع الأجهزة ضمن نطاق البث","شبكة تغطي نطاقاً حضرياً أو مدينة"],"correct":0,"explain":"يميز اتصالات عدة أجهزة خلف عنوان عام واحد"},{"id":"academy-137","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ VLAN؟","options":["الطبقة التي توفر الاتصال بين التطبيقات باستخدام TCP أو UDP","تقسيم منطقي لشبكة محلية إلى نطاقات منفصلة","آليات لإعطاء أنواع معينة من حركة المرور أولوية"],"correct":1,"explain":"يعزل مجموعات الأجهزة دون الحاجة إلى شبكات مادية منفصلة"},{"id":"academy-138","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن Trunk Port؟","options":["منفذ ينقل حركة عدة شبكات VLAN عبر وصلة واحدة","الطبقة التي تنقل البتات كإشارات عبر الوسط","بروتوكول نقل ملفات يعمل عبر SSH"],"correct":0,"explain":"يستخدم عادة وسم 802.1Q لتمييز الشبكات"},{"id":"academy-139","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في Access Port؟","options":["منفذ مبدّل ينتمي عادة إلى VLAN واحدة","الطبقة التي توفر الاتصال بين التطبيقات باستخدام TCP أو UDP","نموذج مرجعي يقسم الاتصال الشبكي إلى سبع طبقات"],"correct":0,"explain":"يوصل جهازاً نهائياً بشبكة افتراضية محددة"},{"id":"academy-140","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ STP؟","options":["بروتوكول يمنع حلقات الطبقة الثانية","نمط يسمح بالإرسال أو الاستقبال بالتناوب","بروتوكول توجيه لتبادل المسارات بين الأنظمة المستقلة"],"correct":0,"explain":"يعطل مسارات زائدة مع إبقاء مسار منطقي خالٍ من الحلقات"},{"id":"academy-141","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن Ethernet؟","options":["تقنية شائعة للشبكات المحلية السلكية","مكوّن يوزع الطلبات على عدة خوادم","الاسم الذي يعرّف شبكة Wi‑Fi"],"correct":0,"explain":"تحدد آليات الإطارات والاتصال عبر وسائط إيثرنت"},{"id":"academy-142","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في MTU؟","options":["بروتوكول رسائل للتحكم والتشخيص في IP","أداة تختبر إمكانية الوصول وزمن الاستجابة باستخدام ICMP غالباً","أكبر حجم لوحدة البيانات التي يمكن نقلها عبر وصلة دون تجزئة"],"correct":2,"explain":"تؤثر قيمة MTU في التجزئة وكفاءة النقل"},{"id":"academy-143","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ ICMP؟","options":["بروتوكول رسائل للتحكم والتشخيص في IP","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة","شبكة تربط مواقع جغرافية متباعدة"],"correct":0,"explain":"تستخدمه أدوات مثل ping لإرسال رسائل اختبار"},{"id":"academy-144","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن Ping؟","options":["بروتوكول يمنع حلقات الطبقة الثانية","الطبقة التي تنقل الإطارات داخل الوصلة المحلية","أداة تختبر إمكانية الوصول وزمن الاستجابة باستخدام ICMP غالباً"],"correct":2,"explain":"تساعد على معرفة ما إذا كان المضيف يستجيب"},{"id":"academy-145","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في Traceroute؟","options":["أداة تعرض القفزات التي تمر بها الحزم نحو الوجهة","مكوّن يوزع الطلبات على عدة خوادم","منفذ ينقل حركة عدة شبكات VLAN عبر وصلة واحدة"],"correct":0,"explain":"تساعد في تحديد موضع التأخير أو انقطاع المسار"},{"id":"academy-146","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ TTL؟","options":["قيمة تحد من عمر الحزمة أو عدد قفزاتها","جدول يحتوي مسارات يستخدمها الموجّه لاتخاذ قرار التوجيه","شبكة خوادم موزعة تقدم المحتوى من مواقع قريبة للمستخدم"],"correct":0,"explain":"تنقص عند مرور الحزمة عبر الموجّهات"},{"id":"academy-147","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن Port Number؟","options":["رقم يحدد خدمة أو نقطة اتصال على المضيف","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة","شبكة تغطي نطاقاً حضرياً أو مدينة"],"correct":0,"explain":"يساعد نظام التشغيل على توجيه البيانات إلى التطبيق الصحيح"},{"id":"academy-148","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في منفذ SSH؟","options":["المنفذ الافتراضي الشائع لاتصالات SSH","قيمة تحدد جزء الشبكة وجزء المضيف من عنوان IPv4","بروتوكول لمراقبة وإدارة أجهزة الشبكة"],"correct":0,"explain":"رقمه 22 ويستخدم للإدارة الآمنة عن بعد"},{"id":"academy-149","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ منفذ DNS؟","options":["أداة تعرض القفزات التي تمر بها الحزم نحو الوجهة","آليات لإعطاء أنواع معينة من حركة المرور أولوية","المنفذ الشائع لاستعلامات DNS"],"correct":2,"explain":"يستخدم عادة المنفذ 53 عبر UDP أو TCP"},{"id":"academy-150","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن منفذ HTTP؟","options":["منفذ مبدّل ينتمي عادة إلى VLAN واحدة","المنفذ الافتراضي الشائع لبروتوكول HTTP","بروتوكول لمزامنة الوقت بين الأجهزة"],"correct":1,"explain":"رقمه 80"},{"id":"academy-151","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في منفذ SMTP؟","options":["المنفذ الافتراضي التقليدي لإرسال البريد عبر SMTP","شبكة تغطي نطاقاً حضرياً أو مدينة","عنوان يرسل البيانات إلى جميع الأجهزة ضمن نطاق البث"],"correct":0,"explain":"المنفذ 25 مخصص لنقل البريد بين الخوادم"},{"id":"academy-152","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ منفذ IMAP؟","options":["تقسيم شبكة أكبر إلى شبكات منطقية أصغر","المنفذ الافتراضي الشائع لـ IMAP غير المشفر","المنفذ الافتراضي الشائع لـ POP3 غير المشفر"],"correct":1,"explain":"رقمه 143، ويستخدم للوصول إلى البريد على الخادم"},{"id":"academy-153","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن منفذ POP3؟","options":["بروتوكول لمراقبة وإدارة أجهزة الشبكة","المنفذ الافتراضي الشائع لـ POP3 غير المشفر","خادم وسيط يمرر طلبات العميل إلى وجهات أخرى"],"correct":1,"explain":"رقمه 110"},{"id":"academy-154","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في SFTP؟","options":["بروتوكول نقل ملفات يعمل عبر SSH","مسار يضيفه مسؤول الشبكة يدوياً","مدة صلاحية حجز عنوان IP الموزع من خادم DHCP"],"correct":0,"explain":"يوفر نقل ملفات مشفراً ومصادقة عبر قناة SSH"},{"id":"academy-155","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ FTP؟","options":["نمط يسمح بالإرسال أو الاستقبال بالتناوب","تقسيم منطقي لشبكة محلية إلى نطاقات منفصلة","بروتوكول تقليدي لنقل الملفات"],"correct":2,"explain":"لا يوفر تشفيراً افتراضياً لبيانات الاعتماد أو المحتوى"},{"id":"academy-156","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن TFTP؟","options":["رقم يحدد خدمة أو نقطة اتصال على المضيف","أداة تختبر إمكانية الوصول وزمن الاستجابة باستخدام ICMP غالباً","بروتوكول بسيط لنقل الملفات دون آليات مصادقة قوية"],"correct":2,"explain":"يستخدم غالباً في بيئات محدودة مثل بعض عمليات الإقلاع"},{"id":"academy-157","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما الوظيفة أو الفكرة الأساسية في SNMP؟","options":["خادم وسيط يمرر طلبات العميل إلى وجهات أخرى","المنفذ الافتراضي الشائع لاتصالات SSH","بروتوكول لمراقبة وإدارة أجهزة الشبكة"],"correct":2,"explain":"يسمح بجمع معلومات الحالة والإحصاءات من الأجهزة"},{"id":"academy-158","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] ما المقصود بـ NTP؟","options":["بروتوكول لمزامنة الوقت بين الأجهزة","المنفذ الافتراضي الشائع لـ IMAP غير المشفر","نظام عناوين بطول 128 بت"],"correct":0,"explain":"يساعد على توحيد التوقيت في السجلات والأنظمة"},{"id":"academy-159","category":"الشبكات","difficulty":"متوسط","question":"[الشبكات — متوسط] أي وصف يعبّر بدقة عن QoS؟","options":["بروتوكول يمنع حلقات الطبقة الثانية","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة","آليات لإعطاء أنواع معينة من حركة المرور أولوية"],"correct":2,"explain":"تفيد في تحسين أداء الصوت والفيديو عند ازدحام الشبكة"},{"id":"academy-160","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في Load Balancer؟","options":["المنفذ الشائع لاستعلامات DNS","الطبقة التي تنقل البتات كإشارات عبر الوسط","مكوّن يوزع الطلبات على عدة خوادم"],"correct":2,"explain":"يساعد على توزيع الحمل وتحسين التوافر"},{"id":"academy-161","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ Proxy Server؟","options":["الطبقة التي توفر الاتصال بين التطبيقات باستخدام TCP أو UDP","خادم وسيط يمرر طلبات العميل إلى وجهات أخرى","شبكة شخصية قصيرة المدى حول المستخدم"],"correct":1,"explain":"قد يستخدم للتحكم أو التخزين المؤقت أو إخفاء عنوان العميل"},{"id":"academy-162","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن Reverse Proxy؟","options":["خادم وسيط يستقبل طلبات المستخدمين أمام الخوادم الخلفية","ترجمة عناوين IP بين نطاقات مختلفة","عنوان يستخدم لاختبار مكدس الشبكة على الجهاز نفسه"],"correct":0,"explain":"يستخدم لتوزيع الطلبات وإنهاء TLS والحماية"},{"id":"academy-163","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في CDN؟","options":["تقسيم شبكة أكبر إلى شبكات منطقية أصغر","بروتوكول توجيه داخلي يعتمد حالة الوصلة","شبكة خوادم موزعة تقدم المحتوى من مواقع قريبة للمستخدم"],"correct":2,"explain":"تقلل زمن التحميل والضغط على الخادم الأصلي"},{"id":"academy-164","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ شبكة WAN؟","options":["بروتوكول رسائل للتحكم والتشخيص في IP","المنفذ الافتراضي التقليدي لإرسال البريد عبر SMTP","شبكة تربط مواقع جغرافية متباعدة"],"correct":2,"explain":"تربط فروع المؤسسات عبر مسافات كبيرة"},{"id":"academy-165","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن شبكة MAN؟","options":["قيمة تحد من عمر الحزمة أو عدد قفزاتها","تقسيم منطقي لشبكة محلية إلى نطاقات منفصلة","شبكة تغطي نطاقاً حضرياً أو مدينة"],"correct":2,"explain":"تقع من حيث النطاق بين LAN وWAN غالباً"},{"id":"academy-166","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في شبكة PAN؟","options":["معيار حديث لحماية شبكات Wi‑Fi","مسار يضيفه مسؤول الشبكة يدوياً","شبكة شخصية قصيرة المدى حول المستخدم"],"correct":2,"explain":"من أمثلتها اتصال Bluetooth بين الأجهزة"},{"id":"academy-167","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ Bluetooth؟","options":["تقنية اتصال لاسلكي قصير المدى","المنفذ الافتراضي الشائع لاتصالات SSH","بروتوكول لمراقبة وإدارة أجهزة الشبكة"],"correct":0,"explain":"تستخدم لربط الملحقات والأجهزة القريبة"},{"id":"academy-168","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن Access Point؟","options":["جهاز يوفر اتصال Wi‑Fi للأجهزة اللاسلكية","بروتوكول توجيه لتبادل المسارات بين الأنظمة المستقلة","ترجمة عناوين IP بين نطاقات مختلفة"],"correct":0,"explain":"يربط العملاء اللاسلكيين بالشبكة المحلية"},{"id":"academy-169","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في SSID؟","options":["خادم وسيط يستقبل طلبات المستخدمين أمام الخوادم الخلفية","المنفذ الافتراضي التقليدي لإرسال البريد عبر SMTP","الاسم الذي يعرّف شبكة Wi‑Fi"],"correct":2,"explain":"يظهر للمستخدم عند اختيار الشبكة اللاسلكية"},{"id":"academy-170","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ WPA3؟","options":["المنفذ الافتراضي الشائع لـ IMAP غير المشفر","معيار حديث لحماية شبكات Wi‑Fi","تقسيم شبكة أكبر إلى شبكات منطقية أصغر"],"correct":1,"explain":"يوفر تحسينات أمنية مقارنة بالأجيال الأقدم"},{"id":"academy-171","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن Full Duplex؟","options":["نمط يسمح بالإرسال والاستقبال في الوقت نفسه","منفذ مبدّل ينتمي عادة إلى VLAN واحدة","طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة"],"correct":0,"explain":"يزيل التصادمات المرتبطة بالإرسال نصف المزدوج"},{"id":"academy-172","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في Half Duplex؟","options":["أكبر حجم لوحدة البيانات التي يمكن نقلها عبر وصلة دون تجزئة","نمط يسمح بالإرسال أو الاستقبال بالتناوب","نظام عناوين بطول 128 بت"],"correct":1,"explain":"لا يجري الإرسال والاستقبال في الاتجاهين معاً"},{"id":"academy-173","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ Packet Switching؟","options":["الطبقة التي تنقل الإطارات داخل الوصلة المحلية","رقم يحدد خدمة أو نقطة اتصال على المضيف","تقنية تقسم البيانات إلى حزم مستقلة للنقل"],"correct":2,"explain":"تسمح بمشاركة موارد الشبكة بين تدفقات متعددة"},{"id":"academy-174","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن Routing Table؟","options":["جدول يحتوي مسارات يستخدمها الموجّه لاتخاذ قرار التوجيه","الطبقة التي تنقل الإطارات داخل الوصلة المحلية","أكبر حجم لوحدة البيانات التي يمكن نقلها عبر وصلة دون تجزئة"],"correct":0,"explain":"يحدد الوجهة أو القفزة التالية للحزمة"},{"id":"academy-175","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في Static Route؟","options":["مسار يضيفه مسؤول الشبكة يدوياً","نسخة مؤقتة من نتائج استعلامات أسماء النطاقات","تقنية شائعة للشبكات المحلية السلكية"],"correct":0,"explain":"لا يتكيف تلقائياً مع تغيّر طوبولوجيا الشبكة"},{"id":"academy-176","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ Dynamic Routing؟","options":["تقنية اتصال لاسلكي قصير المدى","الاسم الذي يعرّف شبكة Wi‑Fi","تبادل معلومات المسارات تلقائياً بين الموجّهات"],"correct":2,"explain":"يساعد الشبكة على التكيف مع تغيّر المسارات"},{"id":"academy-177","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن OSPF؟","options":["جدول يحتوي مسارات يستخدمها الموجّه لاتخاذ قرار التوجيه","تقنية تقسم البيانات إلى حزم مستقلة للنقل","بروتوكول توجيه داخلي يعتمد حالة الوصلة"],"correct":2,"explain":"يحسب أقصر المسارات داخل النظام المستقل"},{"id":"academy-178","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما الوظيفة أو الفكرة الأساسية في BGP؟","options":["الطبقة التي تقدم بروتوكولات وخدمات تستخدمها التطبيقات","بروتوكول توجيه لتبادل المسارات بين الأنظمة المستقلة","نظام عناوين بطول 32 بت"],"correct":1,"explain":"يستخدم على نطاق الإنترنت لتبادل معلومات الوصول"},{"id":"academy-179","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] ما المقصود بـ DHCP Lease؟","options":["عنوان يستخدم لاختبار مكدس الشبكة على الجهاز نفسه","قيمة تحدد جزء الشبكة وجزء المضيف من عنوان IPv4","مدة صلاحية حجز عنوان IP الموزع من خادم DHCP"],"correct":2,"explain":"بعد انتهائها يحتاج العميل إلى تجديد الحجز"},{"id":"academy-180","category":"الشبكات","difficulty":"صعب","question":"[الشبكات — صعب] أي وصف يعبّر بدقة عن DNS Cache؟","options":["الموجّه الذي يرسل إليه الجهاز الحزم المتجهة خارج شبكته","بروتوكول يمنع حلقات الطبقة الثانية","نسخة مؤقتة من نتائج استعلامات أسماء النطاقات"],"correct":2,"explain":"تقلل الاستعلامات المتكررة وزمن الوصول"},{"id":"academy-181","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بـ الثابت Constant؟","options":["قيمة لا تتغير أثناء تنفيذ الجزء البرمجي الذي يعرّفها","تعليمة تنهي أقرب حلقة أو switch في اللغات التي تدعمها","تعليمة تنهي تنفيذ الدالة وقد تعيد قيمة"],"correct":0,"explain":"يستخدم لمنع تغيير القيم التي ينبغي أن تبقى ثابتة"},{"id":"academy-182","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي وصف يعبّر بدقة عن نوع Boolean؟","options":["برنامج ينفذ الشيفرة أو يفسرها وقت التشغيل","واجهة تتيح لبرامج مختلفة التفاعل عبر قواعد محددة","نوع بيانات لا يأخذ عادة إلا true أو false"],"correct":2,"explain":"يستخدم في الشروط والمنطق"},{"id":"academy-183","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما الوظيفة أو الفكرة الأساسية في نوع Integer؟","options":["حلقة تكرار تستخدم غالباً عندما يكون عدد التكرارات أو مجالها معروفاً","نوع بيانات للأعداد الصحيحة","عقد يحدد العمليات التي ينبغي أن يوفرها النوع"],"correct":1,"explain":"يمثل القيم العددية دون جزء كسري"},{"id":"academy-184","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بـ نوع Float؟","options":["تحويل قيمة من نوع بيانات إلى نوع آخر","نوع بيانات للأعداد ذات الجزء العشري","صيغة نصية خفيفة لتبادل البيانات المنظمة"],"correct":1,"explain":"يستخدم لتمثيل قيم عددية تقريبية"},{"id":"academy-185","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي وصف يعبّر بدقة عن نوع String؟","options":["آلية تسمح لصنف باشتقاق خصائص وسلوك من صنف آخر","طريقة HTTP ترسل بيانات لمعالجتها أو إنشاء مورد","نوع بيانات لتخزين النصوص وتسلسل المحارف"],"correct":2,"explain":"يستخدم للأسماء والرسائل والمدخلات النصية"},{"id":"academy-186","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما الوظيفة أو الفكرة الأساسية في تحويل النوع Casting؟","options":["تحويل قيمة من نوع بيانات إلى نوع آخر","بنية تتكون من عقد تربط كل واحدة منها التالية بمؤشر أو مرجع","تكرر التعليمات ما دام الشرط صحيحاً"],"correct":0,"explain":"قد يكون صريحاً أو ضمنياً حسب اللغة"},{"id":"academy-187","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بـ المعامل المنطقي AND؟","options":["يعيد true عندما يكون الشرطان صحيحين","طريقة HTTP تطلب تمثيلاً لمورد","قدرة واجهة أو نوع عام على تمثيل سلوكيات متعددة"],"correct":0,"explain":"يتطلب تحقق جميع الشروط المرتبطة به"},{"id":"academy-188","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي وصف يعبّر بدقة عن المعامل المنطقي OR؟","options":["اسم أو وسيط يشير إلى كائن أو قيمة موجودة","يعيد true إذا تحقق شرط واحد على الأقل","إظهار المهم وإخفاء تفاصيل التنفيذ غير الضرورية"],"correct":1,"explain":"يكفي تحقق أحد الطرفين"},{"id":"academy-189","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما الوظيفة أو الفكرة الأساسية في المعامل NOT؟","options":["برنامج يحول الشيفرة المصدرية إلى صيغة قابلة للتنفيذ أو وسيطة","قدرة واجهة أو نوع عام على تمثيل سلوكيات متعددة","يعكس القيمة المنطقية"],"correct":2,"explain":"يحوّل true إلى false والعكس"},{"id":"academy-190","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بـ حلقة for؟","options":["حلقة تكرار تستخدم غالباً عندما يكون عدد التكرارات أو مجالها معروفاً","تسجيل لقطة من التغييرات في مستودع Git","بنية بيانات تعمل وفق مبدأ أول داخل أول خارج"],"correct":0,"explain":"تجمع التهيئة والشرط والتحديث في بنية واحدة في لغات كثيرة"},{"id":"academy-191","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي وصف يعبّر بدقة عن حلقة while؟","options":["تكرر التعليمات ما دام الشرط صحيحاً","إظهار المهم وإخفاء تفاصيل التنفيذ غير الضرورية","متغير يخزن عنوان موقع في الذاكرة"],"correct":0,"explain":"قد لا تنفذ مطلقاً إذا كان الشرط خاطئاً من البداية"},{"id":"academy-192","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما الوظيفة أو الفكرة الأساسية في حلقة do-while؟","options":["اسم أو وسيط يشير إلى كائن أو قيمة موجودة","تحويل قيمة من نوع بيانات إلى نوع آخر","تنفذ جسم الحلقة مرة واحدة على الأقل قبل فحص الشرط"],"correct":2,"explain":"يأتي فحص الشرط بعد تنفيذ الجسم"},{"id":"academy-193","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما المقصود بـ break؟","options":["تعليمة تنهي أقرب حلقة أو switch في اللغات التي تدعمها","زمن تنفيذ ينمو خطياً مع حجم الإدخال","صيغة نصية خفيفة لتبادل البيانات المنظمة"],"correct":0,"explain":"تخرج مباشرة من بنية التكرار أو الاختيار"},{"id":"academy-194","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] أي وصف يعبّر بدقة عن continue؟","options":["تعليمة تنهي أقرب حلقة أو switch في اللغات التي تدعمها","نوع بيانات للأعداد ذات الجزء العشري","تعليمة تتجاوز بقية التكرار الحالي وتنتقل للتكرار التالي"],"correct":2,"explain":"لا تنهي الحلقة بالكامل"},{"id":"academy-195","category":"البرمجة","difficulty":"سهل","question":"[البرمجة — سهل] ما الوظيفة أو الفكرة الأساسية في return؟","options":["تعليمة تنهي تنفيذ الدالة وقد تعيد قيمة","برنامج ينفذ الشيفرة أو يفسرها وقت التشغيل","مسار تطوير مستقل داخل مستودع Git"],"correct":0,"explain":"تعيد التحكم إلى موضع استدعاء الدالة"},{"id":"academy-196","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ المعامل Modulo؟","options":["اسم أو وسيط يشير إلى كائن أو قيمة موجودة","آلية تنظف الموارد عند انتهاء عمر الكائن في لغات تدعمها","يعيد باقي القسمة بين عددين"],"correct":2,"explain":"مثلاً 10 % 3 يساوي 1"},{"id":"academy-197","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن المؤشر Pointer؟","options":["دمج تغييرات فرع في فرع آخر","تعليمة تنهي أقرب حلقة أو switch في اللغات التي تدعمها","متغير يخزن عنوان موقع في الذاكرة"],"correct":2,"explain":"يتيح التعامل غير المباشر مع البيانات في لغات مثل C"},{"id":"academy-198","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في المرجع Reference؟","options":["متغير يخزن عنوان موقع في الذاكرة","تعليمة تنهي تنفيذ الدالة وقد تعيد قيمة","اسم أو وسيط يشير إلى كائن أو قيمة موجودة"],"correct":2,"explain":"يسمح بالوصول إلى القيمة دون نسخها بالضرورة"},{"id":"academy-199","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ Stack؟","options":["مسار تطوير مستقل داخل مستودع Git","بنية بيانات تعمل وفق مبدأ آخر داخل أول خارج","تعليمة تسترجع بيانات من جدول أو أكثر"],"correct":1,"explain":"تستخدم في استدعاءات الدوال والتراجع"},{"id":"academy-200","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Queue؟","options":["بنية بيانات تعمل وفق مبدأ أول داخل أول خارج","آلية تنظف الموارد عند انتهاء عمر الكائن في لغات تدعمها","خوارزمية فرز تقسم العناصر حول محور Pivot"],"correct":0,"explain":"تستخدم في جدولة المهام والطوابير"},{"id":"academy-201","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في Linked List؟","options":["تعليمة تتجاوز بقية التكرار الحالي وتنتقل للتكرار التالي","بنية تتكون من عقد تربط كل واحدة منها التالية بمؤشر أو مرجع","تنفذ جسم الحلقة مرة واحدة على الأقل قبل فحص الشرط"],"correct":1,"explain":"تسمح بإدراج وحذف عناصر دون تحريك مصفوفة كاملة"},{"id":"academy-202","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ Hash Table؟","options":["بنية بيانات تتكون من رؤوس وحواف تمثل العلاقات","نوع بيانات للأعداد ذات الجزء العشري","بنية تربط المفاتيح بالقيم باستخدام دالة تجزئة"],"correct":2,"explain":"توفر وصولاً سريعاً في المتوسط عند توزيع جيد للمفاتيح"},{"id":"academy-203","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Binary Search Tree؟","options":["طريقة HTTP تطلب تمثيلاً لمورد","شجرة بحث ترتب القيم بحيث تكون قيم اليسار أصغر واليمين أكبر وفق قاعدة محددة","قدرة واجهة أو نوع عام على تمثيل سلوكيات متعددة"],"correct":1,"explain":"تدعم البحث والإدراج بكفاءة عند توازنها"},{"id":"academy-204","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في Graph؟","options":["اختبار يتحقق من وحدة صغيرة من الشيفرة بصورة مستقلة","عملية تحديد الأخطاء البرمجية وتحليلها وإصلاحها","بنية بيانات تتكون من رؤوس وحواف تمثل العلاقات"],"correct":2,"explain":"تستخدم لتمثيل الشبكات والطرق والعلاقات"},{"id":"academy-205","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ Breadth-First Search؟","options":["خوارزمية تقارن العناصر المتجاورة وتبدلها عند الحاجة","خوارزمية تستكشف الرسم البياني مستوى بمستوى","دمج تغييرات فرع في فرع آخر"],"correct":1,"explain":"تستخدم طابوراً وتجد أقصر مسار بعدد الحواف في رسم غير موزون"},{"id":"academy-206","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Depth-First Search؟","options":["تسجيل لقطة من التغييرات في مستودع Git","خوارزمية تتعمق في المسار قبل الرجوع","واجهة تتيح لبرامج مختلفة التفاعل عبر قواعد محددة"],"correct":1,"explain":"يمكن تنفيذها باستخدام مكدس أو الاستدعاء الذاتي"},{"id":"academy-207","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في التعقيد O(1)؟","options":["مسار تطوير مستقل داخل مستودع Git","بنية بيانات تعمل وفق مبدأ آخر داخل أول خارج","زمن تنفيذ لا يعتمد على حجم الإدخال في النموذج التحليلي"],"correct":2,"explain":"يمثل زمناً ثابتاً"},{"id":"academy-208","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ التعقيد O(n)؟","options":["خاصية تحافظ على الترتيب النسبي للعناصر المتساوية","زمن تنفيذ ينمو خطياً مع حجم الإدخال","خوارزمية تتعمق في المسار قبل الرجوع"],"correct":1,"explain":"يزداد العمل تقريباً بنسبة زيادة عدد العناصر"},{"id":"academy-209","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن التعقيد O(n log n)؟","options":["متغير نطاقه داخل دالة أو كتلة محددة","معدل نمو شائع لخوارزميات فرز فعالة","نوع بيانات للأعداد الصحيحة"],"correct":1,"explain":"تستخدمه خوارزميات مثل Merge Sort"},{"id":"academy-210","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في Merge Sort؟","options":["خوارزمية فرز تقسم العناصر ثم تدمج الأجزاء المرتبة","جمع البيانات والعمليات داخل وحدة مع التحكم في الوصول","إظهار المهم وإخفاء تفاصيل التنفيذ غير الضرورية"],"correct":0,"explain":"زمنها O(n log n) في الحالات المعتادة"},{"id":"academy-211","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ Quick Sort؟","options":["خوارزمية فرز تقسم العناصر حول محور Pivot","نوع بيانات لتخزين النصوص وتسلسل المحارف","يعيد باقي القسمة بين عددين"],"correct":0,"explain":"متوسط زمنها O(n log n) وقد تسوء الحالة إلى O(n²)"},{"id":"academy-212","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Bubble Sort؟","options":["نوع بيانات للأعداد الصحيحة","برنامج ينفذ الشيفرة أو يفسرها وقت التشغيل","خوارزمية تقارن العناصر المتجاورة وتبدلها عند الحاجة"],"correct":2,"explain":"بسيطة لكن كفاءتها غالباً O(n²)"},{"id":"academy-213","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في الاستقرار في الفرز؟","options":["متغير نطاقه داخل دالة أو كتلة محددة","نوع بيانات لا يأخذ عادة إلا true أو false","خاصية تحافظ على الترتيب النسبي للعناصر المتساوية"],"correct":2,"explain":"مهمة عندما تحتوي السجلات على أكثر من معيار"},{"id":"academy-214","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ البرمجة كائنية التوجه؟","options":["نوع بيانات للأعداد الصحيحة","خاصية تحافظ على الترتيب النسبي للعناصر المتساوية","نمط ينظم البرنامج حول كائنات تجمع البيانات والسلوك"],"correct":2,"explain":"يعتمد مفاهيم مثل التغليف والوراثة وتعدد الأشكال"},{"id":"academy-215","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Encapsulation؟","options":["خوارزمية تقارن العناصر المتجاورة وتبدلها عند الحاجة","زمن تنفيذ لا يعتمد على حجم الإدخال في النموذج التحليلي","جمع البيانات والعمليات داخل وحدة مع التحكم في الوصول"],"correct":2,"explain":"يحمي الحالة الداخلية للكائن"},{"id":"academy-216","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما الوظيفة أو الفكرة الأساسية في Inheritance؟","options":["اختبار يتحقق من عمل عدة مكونات معاً","حقل يشير إلى مفتاح في جدول آخر أو الجدول نفسه","آلية تسمح لصنف باشتقاق خصائص وسلوك من صنف آخر"],"correct":2,"explain":"تدعم إعادة الاستخدام والعلاقات الهرمية"},{"id":"academy-217","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] ما المقصود بـ Polymorphism؟","options":["قدرة واجهة أو نوع عام على تمثيل سلوكيات متعددة","تعليمة تتجاوز بقية التكرار الحالي وتنتقل للتكرار التالي","نوع بيانات لا يأخذ عادة إلا true أو false"],"correct":0,"explain":"يسمح باستدعاء العملية نفسها بتنفيذات مختلفة"},{"id":"academy-218","category":"البرمجة","difficulty":"متوسط","question":"[البرمجة — متوسط] أي وصف يعبّر بدقة عن Abstraction؟","options":["بنية بيانات تتكون من رؤوس وحواف تمثل العلاقات","إظهار المهم وإخفاء تفاصيل التنفيذ غير الضرورية","خاصية تحافظ على الترتيب النسبي للعناصر المتساوية"],"correct":1,"explain":"يساعد على تقليل التعقيد"},{"id":"academy-219","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في Interface؟","options":["عقد يحدد العمليات التي ينبغي أن يوفرها النوع","تعليمة تنهي أقرب حلقة أو switch في اللغات التي تدعمها","دالة أو آلية تهيئ الكائن عند إنشائه"],"correct":0,"explain":"يفصل ما يجب فعله عن كيفية تنفيذه"},{"id":"academy-220","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Constructor؟","options":["نوع بيانات لتخزين النصوص وتسلسل المحارف","دالة أو آلية تهيئ الكائن عند إنشائه","بنية بيانات تتكون من رؤوس وحواف تمثل العلاقات"],"correct":1,"explain":"تضبط الحالة الابتدائية للكائن"},{"id":"academy-221","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن Destructor؟","options":["بنية بيانات تعمل وفق مبدأ أول داخل أول خارج","آلية تنظف الموارد عند انتهاء عمر الكائن في لغات تدعمها","نوع بيانات للأعداد ذات الجزء العشري"],"correct":1,"explain":"تستخدم لتحرير الموارد مثل الذاكرة أو الملفات"},{"id":"academy-222","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في Exception؟","options":["آلية تنظف الموارد عند انتهاء عمر الكائن في لغات تدعمها","بنية تربط المفاتيح بالقيم باستخدام دالة تجزئة","حدث استثنائي يغيّر مسار التنفيذ الطبيعي"],"correct":2,"explain":"يمكن التقاطه ومعالجته باستخدام try/catch في لغات عديدة"},{"id":"academy-223","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Unit Test؟","options":["يعكس القيمة المنطقية","دالة أو آلية تهيئ الكائن عند إنشائه","اختبار يتحقق من وحدة صغيرة من الشيفرة بصورة مستقلة"],"correct":2,"explain":"يساعد على كشف الأخطاء مبكراً"},{"id":"academy-224","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن Integration Test؟","options":["خوارزمية تقارن العناصر المتجاورة وتبدلها عند الحاجة","اختبار يتحقق من عمل عدة مكونات معاً","تحويل قيمة من نوع بيانات إلى نوع آخر"],"correct":1,"explain":"يكشف مشكلات التفاعل بين الوحدات"},{"id":"academy-225","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في Debugging؟","options":["عملية تحديد الأخطاء البرمجية وتحليلها وإصلاحها","واجهة تتيح لبرامج مختلفة التفاعل عبر قواعد محددة","دالة أو آلية تهيئ الكائن عند إنشائه"],"correct":0,"explain":"تستخدم نقاط التوقف ومراقبة القيم وتتبع التنفيذ"},{"id":"academy-226","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Compiler؟","options":["برنامج يحول الشيفرة المصدرية إلى صيغة قابلة للتنفيذ أو وسيطة","تنفذ جسم الحلقة مرة واحدة على الأقل قبل فحص الشرط","تحويل قيمة من نوع بيانات إلى نوع آخر"],"correct":0,"explain":"يكشف كثيراً من أخطاء الصياغة والأنواع أثناء الترجمة"},{"id":"academy-227","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن Interpreter؟","options":["برنامج ينفذ الشيفرة أو يفسرها وقت التشغيل","عملية تجمع صفوفاً من جداول وفق علاقة أو شرط","قيمة لا تتغير أثناء تنفيذ الجزء البرمجي الذي يعرّفها"],"correct":0,"explain":"قد ينفذ التعليمات دون إنتاج ملف تنفيذي مستقل"},{"id":"academy-228","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في API؟","options":["واجهة تتيح لبرامج مختلفة التفاعل عبر قواعد محددة","حقل أو مجموعة حقول تميز كل سجل في الجدول","خوارزمية فرز تقسم العناصر حول محور Pivot"],"correct":0,"explain":"تحدد الطلبات والاستجابات والعمليات المتاحة"},{"id":"academy-229","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ JSON؟","options":["صيغة نصية خفيفة لتبادل البيانات المنظمة","نمط ينظم البرنامج حول كائنات تجمع البيانات والسلوك","خاصية تحافظ على الترتيب النسبي للعناصر المتساوية"],"correct":0,"explain":"تستخدم أزواج المفاتيح والقيم والمصفوفات"},{"id":"academy-230","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن HTTP GET؟","options":["آلية تسمح لصنف باشتقاق خصائص وسلوك من صنف آخر","طريقة HTTP تنشئ أو تستبدل تمثيل مورد عند عنوان محدد","طريقة HTTP تطلب تمثيلاً لمورد"],"correct":2,"explain":"تستخدم عادة لجلب البيانات ولا يفترض أن تغير حالة الخادم"},{"id":"academy-231","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في HTTP POST؟","options":["حقل أو مجموعة حقول تميز كل سجل في الجدول","يعيد باقي القسمة بين عددين","طريقة HTTP ترسل بيانات لمعالجتها أو إنشاء مورد"],"correct":2,"explain":"تستخدم عادة لإرسال بيانات إلى الخادم"},{"id":"academy-232","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ HTTP PUT؟","options":["نوع بيانات للأعداد الصحيحة","طريقة HTTP تنشئ أو تستبدل تمثيل مورد عند عنوان محدد","اسم أو وسيط يشير إلى كائن أو قيمة موجودة"],"correct":1,"explain":"تستخدم غالباً للتحديث الكامل وتكون قابلة للتكرار بأمان"},{"id":"academy-233","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن SQL SELECT؟","options":["حدث استثنائي يغيّر مسار التنفيذ الطبيعي","خوارزمية فرز تقسم العناصر حول محور Pivot","تعليمة تسترجع بيانات من جدول أو أكثر"],"correct":2,"explain":"تحدد الأعمدة والصفوف المراد قراءتها"},{"id":"academy-234","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في SQL JOIN؟","options":["عملية تجمع صفوفاً من جداول وفق علاقة أو شرط","خوارزمية تقارن العناصر المتجاورة وتبدلها عند الحاجة","حلقة تكرار تستخدم غالباً عندما يكون عدد التكرارات أو مجالها معروفاً"],"correct":0,"explain":"تربط البيانات المرتبطة بين الجداول"},{"id":"academy-235","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Primary Key؟","options":["برنامج يحول الشيفرة المصدرية إلى صيغة قابلة للتنفيذ أو وسيطة","حقل أو مجموعة حقول تميز كل سجل في الجدول","دمج تغييرات فرع في فرع آخر"],"correct":1,"explain":"يجب أن تكون قيمه فريدة وغير فارغة"},{"id":"academy-236","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن Foreign Key؟","options":["بنية بيانات تعمل وفق مبدأ أول داخل أول خارج","خوارزمية تستكشف الرسم البياني مستوى بمستوى","حقل يشير إلى مفتاح في جدول آخر أو الجدول نفسه"],"correct":2,"explain":"يحافظ على التكامل المرجعي"},{"id":"academy-237","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في Git Commit؟","options":["تسجيل لقطة من التغييرات في مستودع Git","خاصية تحافظ على الترتيب النسبي للعناصر المتساوية","نوع بيانات لا يأخذ عادة إلا true أو false"],"correct":0,"explain":"يحفظ تاريخاً يمكن الرجوع إليه"},{"id":"academy-238","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما المقصود بـ Git Branch؟","options":["مسار تطوير مستقل داخل مستودع Git","اسم أو وسيط يشير إلى كائن أو قيمة موجودة","طريقة HTTP ترسل بيانات لمعالجتها أو إنشاء مورد"],"correct":0,"explain":"يسمح بالعمل على ميزة دون التأثير المباشر على الفرع الرئيسي"},{"id":"academy-239","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] أي وصف يعبّر بدقة عن Git Merge؟","options":["حقل يشير إلى مفتاح في جدول آخر أو الجدول نفسه","نمط ينظم البرنامج حول كائنات تجمع البيانات والسلوك","دمج تغييرات فرع في فرع آخر"],"correct":2,"explain":"يجمع تاريخ التطوير وقد يتطلب حل تعارضات"},{"id":"academy-240","category":"البرمجة","difficulty":"صعب","question":"[البرمجة — صعب] ما الوظيفة أو الفكرة الأساسية في المتغير المحلي؟","options":["متغير نطاقه داخل دالة أو كتلة محددة","بنية تربط المفاتيح بالقيم باستخدام دالة تجزئة","بنية بيانات تتكون من رؤوس وحواف تمثل العلاقات"],"correct":0,"explain":"لا يمكن الوصول إليه عادة من خارج نطاقه"},{"id":"academy-241","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بـ التصيد الموجّه Spear Phishing؟","options":["الاحتفاظ بثلاث نسخ على وسيطين مختلفين ونسخة خارج الموقع","تقديم إجابة DNS مزيفة لتوجيه المستخدم إلى وجهة خاطئة","رسالة تصيد مصممة لاستهداف شخص أو جهة محددة"],"correct":2,"explain":"تستخدم معلومات عن الهدف لجعل الخداع أكثر إقناعاً"},{"id":"academy-242","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] أي وصف يعبّر بدقة عن التصيد الصوتي Vishing؟","options":["استخدام زوج من المفاتيح العامة والخاصة","محاولة احتيال تعتمد المكالمات الصوتية","منصة تجمع سجلات أمنية وتحللها وتربط الأحداث"],"correct":1,"explain":"ينتحل المهاجم صفة جهة موثوقة عبر الهاتف"},{"id":"academy-243","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما الوظيفة أو الفكرة الأساسية في التصيد النصي Smishing؟","options":["منصة تجمع سجلات أمنية وتحللها وتربط الأحداث","محاولة تصيد تصل عبر الرسائل النصية","تقديم إجابة DNS مزيفة لتوجيه المستخدم إلى وجهة خاطئة"],"correct":1,"explain":"قد تحتوي على رابط أو طلب بيانات حساس"},{"id":"academy-244","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بـ برمجية الفدية Ransomware؟","options":["شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله","إغراق المستخدم بطلبات مصادقة متكررة لدفعه للموافقة","برمجية خبيثة تقفل البيانات أو تشفرها وتطلب مقابلاً"],"correct":2,"explain":"النسخ الاحتياطية المعزولة تساعد على التعافي"},{"id":"academy-245","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] أي وصف يعبّر بدقة عن حصان طروادة Trojan؟","options":["رسالة تصيد مصممة لاستهداف شخص أو جهة محددة","فحص الشيفرة دون تشغيلها للبحث عن عيوب أو أنماط خطرة","برنامج يبدو مشروعاً لكنه يخفي وظيفة ضارة"],"correct":2,"explain":"يعتمد غالباً على خداع المستخدم لتشغيله"},{"id":"academy-246","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما الوظيفة أو الفكرة الأساسية في دودة Worm؟","options":["رسالة تصيد مصممة لاستهداف شخص أو جهة محددة","نموذج يقرر الوصول بناءً على سمات المستخدم والمورد والبيئة","برمجية خبيثة تستطيع الانتشار ذاتياً بين الأنظمة"],"correct":2,"explain":"قد تنتشر عبر الشبكات دون تدخل متكرر من المستخدم"},{"id":"academy-247","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بـ فيروس حاسوبي؟","options":["الاستيلاء على جلسة مستخدم موثقة","شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله","جمع الأدلة الرقمية وحفظها وفحصها بطريقة موثوقة"],"correct":1,"explain":"تحتاج غالباً إلى تشغيل المضيف المصاب"},{"id":"academy-248","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] أي وصف يعبّر بدقة عن Rootkit؟","options":["حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة","إدارة هويات المستخدمين وصلاحياتهم وطرق مصادقتهم","مجموعة أدوات تخفي وجود نشاط أو برمجية خبيثة وتمنح صلاحيات عميقة"],"correct":2,"explain":"قد تتلاعب بمكونات النظام لإخفاء آثارها"},{"id":"academy-249","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما الوظيفة أو الفكرة الأساسية في Keylogger؟","options":["برمجية خبيثة تقفل البيانات أو تشفرها وتطلب مقابلاً","برنامج أو جهاز يسجل ضغطات لوحة المفاتيح","الاحتفاظ بثلاث نسخ على وسيطين مختلفين ونسخة خارج الموقع"],"correct":1,"explain":"قد يستخدم لسرقة كلمات المرور والبيانات المدخلة"},{"id":"academy-250","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بـ Botnet؟","options":["فحص الشيفرة دون تشغيلها للبحث عن عيوب أو أنماط خطرة","نسخة لا تبقى متصلة دائماً بالنظام الأساسي","مجموعة أجهزة مخترقة تتحكم بها جهة واحدة"],"correct":2,"explain":"تستخدم أحياناً في هجمات حجب الخدمة أو إرسال الرسائل المزعجة"},{"id":"academy-251","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] أي وصف يعبّر بدقة عن DDoS؟","options":["استخدام زوج من المفاتيح العامة والخاصة","مجموعة النقاط التي يمكن أن يستغلها مهاجم للوصول إلى النظام","هجوم حجب خدمة موزع يغمر الهدف بطلبات من مصادر متعددة"],"correct":2,"explain":"يهدف إلى استنزاف الموارد وتعطيل الخدمة"},{"id":"academy-252","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما الوظيفة أو الفكرة الأساسية في DoS؟","options":["هجوم يهدف إلى جعل خدمة أو مورد غير متاح للمستخدمين","تجربة كلمة مرور شائعة واحدة على حسابات كثيرة","حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة"],"correct":0,"explain":"قد يستنزف عرض النطاق أو موارد النظام"},{"id":"academy-253","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما المقصود بـ التنصت الشبكي Sniffing؟","options":["خاصية تتحكم في إرسال ملفات الارتباط مع الطلبات عبر المواقع","التقاط وتحليل حركة البيانات المارة عبر الشبكة","تشفير وفك تشفير البيانات باستخدام المفتاح السري نفسه"],"correct":1,"explain":"قد يكشف بيانات غير مشفرة إذا لم تُحمَ الاتصالات"},{"id":"academy-254","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] أي وصف يعبّر بدقة عن Spoofing؟","options":["ملف ارتباط لا تستطيع شيفرة JavaScript قراءته مباشرة","نموذج يقرر الوصول بناءً على سمات المستخدم والمورد والبيئة","انتحال هوية أو عنوان أو مصدر اتصال"],"correct":2,"explain":"يستخدم لخداع الأنظمة أو المستخدمين بشأن مصدر الرسالة"},{"id":"academy-255","category":"الأمن السيبراني","difficulty":"سهل","question":"[الأمن السيبراني — سهل] ما الوظيفة أو الفكرة الأساسية في ARP Spoofing؟","options":["برمجية خبيثة تقفل البيانات أو تشفرها وتطلب مقابلاً","حماية البيانات خلال انتقالها عبر الشبكة","إرسال رسائل ARP مزيفة لربط عنوان IP بعنوان MAC غير صحيح"],"correct":2,"explain":"قد يسمح باعتراض الحركة داخل الشبكة المحلية"},{"id":"academy-256","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ DNS Spoofing؟","options":["تقديم إجابة DNS مزيفة لتوجيه المستخدم إلى وجهة خاطئة","فحص الشيفرة دون تشغيلها للبحث عن عيوب أو أنماط خطرة","رسالة تصيد مصممة لاستهداف شخص أو جهة محددة"],"correct":0,"explain":"قد يقود إلى موقع ينتحل الموقع الأصلي"},{"id":"academy-257","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن Session Hijacking؟","options":["إغراق المستخدم بطلبات مصادقة متكررة لدفعه للموافقة","الاستيلاء على جلسة مستخدم موثقة","سياسة متصفح تحدد مصادر المحتوى المسموح تحميلها"],"correct":1,"explain":"سرقة رمز الجلسة قد تمنح المهاجم وصولاً كالمستخدم"},{"id":"academy-258","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في Credential Stuffing؟","options":["سياسة تلزم المتصفح باستخدام HTTPS للموقع","تجربة بيانات دخول مسربة على خدمات أخرى","جهاز يستخدم كعامل مصادقة قوي"],"correct":1,"explain":"يستغل إعادة استخدام كلمات المرور بين المواقع"},{"id":"academy-259","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ Password Spraying؟","options":["تجربة كلمة مرور شائعة واحدة على حسابات كثيرة","منصة تجمع سجلات أمنية وتحللها وتربط الأحداث","تجربة بيانات دخول مسربة على خدمات أخرى"],"correct":0,"explain":"يقلل احتمال قفل حساب واحد مقارنة بتخمين كلمات كثيرة له"},{"id":"academy-260","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن Rainbow Table؟","options":["خاصية تتحكم في إرسال ملفات الارتباط مع الطلبات عبر المواقع","جدول مسبق يحوي تجزئات لكلمات مرور محتملة","منصة تجمع سجلات أمنية وتحللها وتربط الأحداث"],"correct":1,"explain":"استخدام Salt فريد يجعل الاستفادة منه أصعب"},{"id":"academy-261","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في MFA Fatigue؟","options":["إغراق المستخدم بطلبات مصادقة متكررة لدفعه للموافقة","برمجية خبيثة تستطيع الانتشار ذاتياً بين الأنظمة","محاولة احتيال تعتمد المكالمات الصوتية"],"correct":0,"explain":"يجب رفض الطلب غير المتوقع والإبلاغ عنه"},{"id":"academy-262","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ مفتاح أمان مادي؟","options":["تقوية إعدادات النظام بإزالة الخدمات والخيارات غير الضرورية","جهاز يستخدم كعامل مصادقة قوي","انتحال هوية أو عنوان أو مصدر اتصال"],"correct":1,"explain":"يساعد على مقاومة التصيد عند استخدامه وفق معيار مناسب"},{"id":"academy-263","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن Passkey؟","options":["انتحال هوية أو عنوان أو مصدر اتصال","تجربة كلمة مرور شائعة واحدة على حسابات كثيرة","بيانات اعتماد تعتمد مفاتيح تشفير عامة وخاصة للمصادقة"],"correct":2,"explain":"تقلل الاعتماد على كلمات المرور التقليدية"},{"id":"academy-264","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في التشفير المتماثل؟","options":["تقوية إعدادات النظام بإزالة الخدمات والخيارات غير الضرورية","آلية تثبت مصدر الرسالة وسلامتها باستخدام مفتاح خاص","تشفير وفك تشفير البيانات باستخدام المفتاح السري نفسه"],"correct":2,"explain":"يتميز عادة بالسرعة في تشفير كميات كبيرة من البيانات"},{"id":"academy-265","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ التشفير غير المتماثل؟","options":["الاستيلاء على جلسة مستخدم موثقة","استخدام زوج من المفاتيح العامة والخاصة","تقدير احتمال وقوع التهديد وأثره على الأصول"],"correct":1,"explain":"يدعم تبادل المفاتيح والتوقيعات الرقمية"},{"id":"academy-266","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن التوقيع الرقمي؟","options":["التقاط وتحليل حركة البيانات المارة عبر الشبكة","شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله","آلية تثبت مصدر الرسالة وسلامتها باستخدام مفتاح خاص"],"correct":2,"explain":"يمكن التحقق منه بالمفتاح العام المقابل"},{"id":"academy-267","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في الشهادة الرقمية؟","options":["مجموعة أجهزة مخترقة تتحكم بها جهة واحدة","وثيقة تربط هوية كيان بمفتاح عام ويوقعها مصدر موثوق","معلومات منظمة عن التهديدات وأساليب المهاجمين ومؤشراتهم"],"correct":1,"explain":"تستخدم في بنية المفاتيح العامة PKI"},{"id":"academy-268","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ PKI؟","options":["إرسال رسائل ARP مزيفة لربط عنوان IP بعنوان MAC غير صحيح","بيانات اعتماد تعتمد مفاتيح تشفير عامة وخاصة للمصادقة","بنية لإدارة الشهادات والمفاتيح الرقمية والثقة"],"correct":2,"explain":"تدعم التحقق من الهويات والاتصالات المشفرة"},{"id":"academy-269","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن HSTS؟","options":["سياسة تلزم المتصفح باستخدام HTTPS للموقع","رسالة تصيد مصممة لاستهداف شخص أو جهة محددة","نسخة لا تبقى متصلة دائماً بالنظام الأساسي"],"correct":0,"explain":"تقلل فرص الرجوع إلى اتصال HTTP غير مشفر"},{"id":"academy-270","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في Content Security Policy؟","options":["مجموعة أدوات تخفي وجود نشاط أو برمجية خبيثة وتمنح صلاحيات عميقة","سياسة متصفح تحدد مصادر المحتوى المسموح تحميلها","بنية لإدارة الشهادات والمفاتيح الرقمية والثقة"],"correct":1,"explain":"تساعد على تقليل مخاطر بعض هجمات XSS"},{"id":"academy-271","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ Secure Cookie؟","options":["ملف ارتباط يرسل عبر اتصالات HTTPS فقط","التقاط وتحليل حركة البيانات المارة عبر الشبكة","برمجية خبيثة تقفل البيانات أو تشفرها وتطلب مقابلاً"],"correct":0,"explain":"تقلل احتمال تسربه عبر اتصال غير مشفر"},{"id":"academy-272","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن HttpOnly Cookie؟","options":["حماية البيانات وهي محفوظة على القرص أو وسيط التخزين","منهج منظم للتعامل مع الحوادث الأمنية واحتوائها والتعافي منها","ملف ارتباط لا تستطيع شيفرة JavaScript قراءته مباشرة"],"correct":2,"explain":"تحد من سرقة ملفات الجلسة عبر بعض سيناريوهات XSS"},{"id":"academy-273","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في SameSite Cookie؟","options":["معلومات منظمة عن التهديدات وأساليب المهاجمين ومؤشراتهم","إرسال رسائل ARP مزيفة لربط عنوان IP بعنوان MAC غير صحيح","خاصية تتحكم في إرسال ملفات الارتباط مع الطلبات عبر المواقع"],"correct":2,"explain":"تساعد على تقليل مخاطر CSRF"},{"id":"academy-274","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ التشفير أثناء النقل؟","options":["بيانات اعتماد تعتمد مفاتيح تشفير عامة وخاصة للمصادقة","حماية البيانات خلال انتقالها عبر الشبكة","برنامج يبدو مشروعاً لكنه يخفي وظيفة ضارة"],"correct":1,"explain":"TLS مثال شائع لحماية الاتصالات أثناء النقل"},{"id":"academy-275","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن التشفير أثناء التخزين؟","options":["حماية البيانات وهي محفوظة على القرص أو وسيط التخزين","منصة تجمع سجلات أمنية وتحللها وتربط الأحداث","برمجية خبيثة تستطيع الانتشار ذاتياً بين الأنظمة"],"correct":0,"explain":"يحد من كشف البيانات عند فقدان وسيط التخزين"},{"id":"academy-276","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما الوظيفة أو الفكرة الأساسية في إدارة التصحيحات؟","options":["هجوم حجب خدمة موزع يغمر الهدف بطلبات من مصادر متعددة","عملية اختبار التحديثات الأمنية وتوزيعها ومتابعتها","حماية البيانات خلال انتقالها عبر الشبكة"],"correct":1,"explain":"تقلل مدة بقاء الثغرات المعروفة دون إصلاح"},{"id":"academy-277","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] ما المقصود بـ فحص الثغرات؟","options":["أداة مراقبة واستجابة أمنية على أجهزة المستخدمين والخوادم","عملية آلية أو شبه آلية لاكتشاف نقاط ضعف محتملة","سياسة تلزم المتصفح باستخدام HTTPS للموقع"],"correct":1,"explain":"نتائجه تحتاج تحققاً وتحديداً للأولوية"},{"id":"academy-278","category":"الأمن السيبراني","difficulty":"متوسط","question":"[الأمن السيبراني — متوسط] أي وصف يعبّر بدقة عن تقييم المخاطر؟","options":["محاولة تصيد تصل عبر الرسائل النصية","تقدير احتمال وقوع التهديد وأثره على الأصول","إغراق المستخدم بطلبات مصادقة متكررة لدفعه للموافقة"],"correct":1,"explain":"يساعد على ترتيب إجراءات المعالجة"},{"id":"academy-279","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في سطح الهجوم؟","options":["مجموعة النقاط التي يمكن أن يستغلها مهاجم للوصول إلى النظام","نموذج يمنح الصلاحيات بناءً على الأدوار","معلومات منظمة عن التهديدات وأساليب المهاجمين ومؤشراتهم"],"correct":0,"explain":"تقليل الخدمات والحسابات المكشوفة يقلل سطح الهجوم"},{"id":"academy-280","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ Hardening؟","options":["وثيقة تربط هوية كيان بمفتاح عام ويوقعها مصدر موثوق","تقديم إجابة DNS مزيفة لتوجيه المستخدم إلى وجهة خاطئة","تقوية إعدادات النظام بإزالة الخدمات والخيارات غير الضرورية"],"correct":2,"explain":"يقلل فرص الاستغلال ويطبق الإعدادات الآمنة"},{"id":"academy-281","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن تقسيم الشبكة أمنياً؟","options":["حساب تستخدمه التطبيقات أو الخدمات لتنفيذ مهام آلية","فصل الأنظمة إلى مناطق مع التحكم في الاتصالات بينها","أداة مراقبة واستجابة أمنية على أجهزة المستخدمين والخوادم"],"correct":1,"explain":"يحد من الحركة الجانبية عند اختراق جزء من الشبكة"},{"id":"academy-282","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في DMZ؟","options":["خطوة تحد من انتشار الحادث وتأثيره","منطقة شبكية معزولة نسبياً تستضيف الخدمات المواجهة للإنترنت","استخدام زوج من المفاتيح العامة والخاصة"],"correct":1,"explain":"تفصل الخوادم العامة عن الشبكة الداخلية"},{"id":"academy-283","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ SIEM؟","options":["فحص الشيفرة دون تشغيلها للبحث عن عيوب أو أنماط خطرة","منصة تجمع سجلات أمنية وتحللها وتربط الأحداث","شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله"],"correct":1,"explain":"تساعد فرق الأمن على اكتشاف الحوادث والتحقيق فيها"},{"id":"academy-284","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن EDR؟","options":["فحص البرنامج أثناء تشغيله ومراقبة سلوكه","حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة","أداة مراقبة واستجابة أمنية على أجهزة المستخدمين والخوادم"],"correct":2,"explain":"ترصد سلوك العمليات وتساعد على التحقيق والاستجابة"},{"id":"academy-285","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في IOC؟","options":["محاولة تصيد تصل عبر الرسائل النصية","مؤشر يدل على احتمال وجود اختراق أو نشاط ضار","فحص دوري للتأكد من أن صلاحيات الحسابات ما زالت لازمة"],"correct":1,"explain":"مثل عنوان IP أو تجزئة ملف أو اسم نطاق مشبوه"},{"id":"academy-286","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ Threat Intelligence؟","options":["حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة","معلومات منظمة عن التهديدات وأساليب المهاجمين ومؤشراتهم","جدول مسبق يحوي تجزئات لكلمات مرور محتملة"],"correct":1,"explain":"تدعم قرارات الكشف والاستعداد والاستجابة"},{"id":"academy-287","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن الاستجابة للحوادث؟","options":["شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله","تجربة بيانات دخول مسربة على خدمات أخرى","منهج منظم للتعامل مع الحوادث الأمنية واحتوائها والتعافي منها"],"correct":2,"explain":"تشمل التحضير والكشف والتحليل والاحتواء والتعافي"},{"id":"academy-288","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في الاحتواء Containment؟","options":["أداة مراقبة واستجابة أمنية على أجهزة المستخدمين والخوادم","خطوة تحد من انتشار الحادث وتأثيره","حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة"],"correct":1,"explain":"قد تشمل عزل جهاز مصاب أو تعطيل حساب مخترق"},{"id":"academy-289","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ التحليل الجنائي الرقمي؟","options":["برمجية خبيثة تستطيع الانتشار ذاتياً بين الأنظمة","جمع الأدلة الرقمية وحفظها وفحصها بطريقة موثوقة","جدول مسبق يحوي تجزئات لكلمات مرور محتملة"],"correct":1,"explain":"يحافظ على سلامة الأدلة وسلسلة الحيازة"},{"id":"academy-290","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن سلسلة الحيازة؟","options":["توثيق من تعامل مع الدليل ومتى وكيف","نموذج يقرر الوصول بناءً على سمات المستخدم والمورد والبيئة","محاولة احتيال تعتمد المكالمات الصوتية"],"correct":0,"explain":"تدعم موثوقية الدليل وإمكانية استخدامه في التحقيق"},{"id":"academy-291","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في النسخة الاحتياطية غير المتصلة؟","options":["رسالة تصيد مصممة لاستهداف شخص أو جهة محددة","التقاط وتحليل حركة البيانات المارة عبر الشبكة","نسخة لا تبقى متصلة دائماً بالنظام الأساسي"],"correct":2,"explain":"تقلل احتمال تشفيرها مع الأنظمة أثناء هجوم فدية"},{"id":"academy-292","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ قاعدة 3-2-1؟","options":["الاحتفاظ بثلاث نسخ على وسيطين مختلفين ونسخة خارج الموقع","مؤشر يدل على احتمال وجود اختراق أو نشاط ضار","جدول مسبق يحوي تجزئات لكلمات مرور محتملة"],"correct":0,"explain":"تعزز فرص استعادة البيانات عند الكوارث"},{"id":"academy-293","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن إدارة الهوية والوصول IAM؟","options":["إدارة هويات المستخدمين وصلاحياتهم وطرق مصادقتهم","تقوية إعدادات النظام بإزالة الخدمات والخيارات غير الضرورية","برمجية خبيثة تستطيع الانتشار ذاتياً بين الأنظمة"],"correct":0,"explain":"تساعد على ضبط الوصول طوال دورة حياة الحساب"},{"id":"academy-294","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في RBAC؟","options":["فحص دوري للتأكد من أن صلاحيات الحسابات ما زالت لازمة","حماية البيانات وهي محفوظة على القرص أو وسيط التخزين","نموذج يمنح الصلاحيات بناءً على الأدوار"],"correct":2,"explain":"يسهل إدارة صلاحيات المجموعات الوظيفية"},{"id":"academy-295","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ ABAC؟","options":["فحص دوري للتأكد من أن صلاحيات الحسابات ما زالت لازمة","نموذج يقرر الوصول بناءً على سمات المستخدم والمورد والبيئة","حماية البيانات خلال انتقالها عبر الشبكة"],"correct":1,"explain":"يوفر سياسات وصول أكثر دقة ومرونة"},{"id":"academy-296","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن مراجعة الصلاحيات؟","options":["شيفرة خبيثة ترتبط بملف أو برنامج مضيف وتنتشر عند تشغيله","فحص دوري للتأكد من أن صلاحيات الحسابات ما زالت لازمة","إدارة هويات المستخدمين وصلاحياتهم وطرق مصادقتهم"],"correct":1,"explain":"يساعد على إزالة الامتيازات الزائدة والحسابات القديمة"},{"id":"academy-297","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في حساب الخدمة؟","options":["معلومات منظمة عن التهديدات وأساليب المهاجمين ومؤشراتهم","حساب تستخدمه التطبيقات أو الخدمات لتنفيذ مهام آلية","الاحتفاظ بثلاث نسخ على وسيطين مختلفين ونسخة خارج الموقع"],"correct":1,"explain":"يجب تقييد صلاحياته وحماية أسراره"},{"id":"academy-298","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما المقصود بـ إدارة الأسرار Secrets Management؟","options":["وثيقة تربط هوية كيان بمفتاح عام ويوقعها مصدر موثوق","منهج منظم للتعامل مع الحوادث الأمنية واحتوائها والتعافي منها","حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة"],"correct":2,"explain":"تمنع تضمين الأسرار مباشرة في الشيفرة أو المستودعات"},{"id":"academy-299","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] أي وصف يعبّر بدقة عن تحليل ثابت Static Analysis؟","options":["حفظ مفاتيح API وكلمات المرور والرموز في مخازن آمنة","فحص الشيفرة دون تشغيلها للبحث عن عيوب أو أنماط خطرة","توثيق من تعامل مع الدليل ومتى وكيف"],"correct":1,"explain":"يمكن أن يكشف مشكلات مبكراً أثناء التطوير"},{"id":"academy-300","category":"الأمن السيبراني","difficulty":"صعب","question":"[الأمن السيبراني — صعب] ما الوظيفة أو الفكرة الأساسية في تحليل ديناميكي Dynamic Analysis؟","options":["محاولة احتيال تعتمد المكالمات الصوتية","فحص البرنامج أثناء تشغيله ومراقبة سلوكه","تقديم إجابة DNS مزيفة لتوجيه المستخدم إلى وجهة خاطئة"],"correct":1,"explain":"يكشف سلوكيات لا تظهر من قراءة الشيفرة وحدها"}];
+
+let quizIndex=0;
+let quizPool=ghostQuizzes;
+const quizQuestion=document.getElementById('quizQuestion');
+const quizOptions=document.getElementById('quizOptions');
+const quizFeedback=document.getElementById('quizFeedback');
+const nextQuiz=document.getElementById('nextQuiz');
+const quizProgress=document.getElementById('quizProgress');
+const quizCategory=document.getElementById('quizCategory');
+const quizDifficulty=document.getElementById('quizDifficulty');
+let quizAdvanceTimer=null;
+function filterGhostQuizzes(){
+  if(quizAdvanceTimer){clearTimeout(quizAdvanceTimer);quizAdvanceTimer=null;}
+  const category=quizCategory.value, difficulty=quizDifficulty.value;
+  quizPool=ghostQuizzes.filter(q=>(category==='all'||q.category===category)&&(difficulty==='all'||q.difficulty===difficulty));
+  quizIndex=0;renderGhostQuiz();
+}
+function renderGhostQuiz(){
+  if(quizAdvanceTimer){clearTimeout(quizAdvanceTimer);quizAdvanceTimer=null;}
+  if(!quizPool.length){quizQuestion.textContent='لا توجد أسئلة في هذا الاختيار.';quizOptions.replaceChildren();quizFeedback.textContent='غيّر المجال أو المستوى لعرض الأسئلة.';nextQuiz.hidden=true;quizProgress.textContent='0 سؤال';return;}
+  const q=quizPool[quizIndex];
+  quizQuestion.textContent=q.question;
+  quizProgress.textContent=`السؤال ${quizIndex+1} من ${quizPool.length} • إجمالي الأكاديمية ${ghostQuizzes.length} • ${q.category} • ${q.difficulty}`;
+  quizOptions.replaceChildren();
+  q.options.forEach((option,index)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='quiz-option';btn.textContent=option;
+    btn.addEventListener('click',()=>{
+      if(index===q.correct){
+        const earned=awardQuizPoints(q.id);
+        quizFeedback.textContent=(earned?'إجابة صحيحة! حصلت على 5 نقاط ⭐ ':'إجابة صحيحة! سبق أن حصلت على نقاط هذا السؤال. ')+q.explain;
+        quizFeedback.style.color='#27ff70';
+        Array.from(quizOptions.querySelectorAll('button')).forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor='#27ff70';});
+        nextQuiz.hidden=true;
+        quizFeedback.textContent+='\nينتقل للسؤال التالي تلقائياً...';
+        quizAdvanceTimer=setTimeout(()=>{
+          quizAdvanceTimer=null;
+          quizIndex=(quizIndex+1)%quizPool.length;
+          renderGhostQuiz();
+        },900);
+      }else{
+        const deducted=penalizeWrongAnswer(q.id);
+        quizFeedback.textContent=deducted
+          ?'إجابة خاطئة! تم خصم نقطتين من رصيدك. حاول مرة أخرى 💪'
+          :'إجابة خاطئة! تم خصم النقطتين لهذا السؤال من قبل، لن تُخصم مرة ثانية. حاول مجدداً.';
+        quizFeedback.style.color='#ff9c9c';
+      }
+    });quizOptions.appendChild(btn);
+  });
+  quizFeedback.textContent=completedQuizIds.includes(q.id)?'راجِع السؤال: سبق أن أكملته ولن تتكرر نقاطه.':'اختر الإجابة الصحيحة لتحصل على 5 نقاط.';
+  quizFeedback.style.color='';nextQuiz.hidden=true;
+}
+nextQuiz.addEventListener('click',()=>{quizIndex=(quizIndex+1)%quizPool.length;renderGhostQuiz();});
+quizCategory.addEventListener('change',filterGhostQuizzes);
+quizDifficulty.addEventListener('change',filterGhostQuizzes);
+document.getElementById('resetPoints').addEventListener('click',()=>{
+  if(!confirm('هل تريد تصفير نقاطك وإعادة أسئلة الأكاديمية من البداية؟')) return;
+  ghostPoints=0;completedQuizIds=[];penalizedQuizIds=[];
+  try{
+    localStorage.removeItem('ghostTeamPoints');
+    localStorage.removeItem('ghostTeamCompletedQuizzes');
+    localStorage.removeItem('ghostTeamPenalizedQuizzes');
+  }catch(e){}
+  updateGhostPoints();renderGhostQuiz();demo('تم تصفير النقاط وتقدم الأكاديمية على هذا الجهاز');
+});
+updateGhostPoints();
+renderGhostQuiz();
+
+// مركز الإشعارات: يحفظ حالة القراءة محلياً ويعيدها عند فتح الصفحة.
+const GHOST_READ_NOTIFICATIONS_KEY='ghostTeamReadNotificationsV1';
+function getReadNotifications(){
+  try{
+    const value=JSON.parse(localStorage.getItem(GHOST_READ_NOTIFICATIONS_KEY)||'[]');
+    return Array.isArray(value)?value:[];
+  }catch(e){return [];}
+}
+function renderNotifications(){
+  const readIds=getReadNotifications();
+  const items=[...document.querySelectorAll('.notification-item[data-notification-id]')];
+  let unread=0;
+  items.forEach(item=>{
+    const isRead=readIds.includes(item.dataset.notificationId);
+    item.classList.toggle('is-read',isRead);
+    item.style.opacity=isRead?'.58':'1';
+    if(!isRead) unread++;
+  });
+  const status=document.getElementById('notificationStatus');
+  if(status) status.textContent=unread?`🔔 لديك ${unread} إشعارات غير مقروءة`:'✓ لا توجد إشعارات غير مقروءة';
+  const button=document.getElementById('markNotifications');
+  if(button){
+    button.disabled=unread===0;
+    button.textContent=unread?'تحديد الكل كمقروء':'تمت قراءة الكل';
+    button.setAttribute('aria-pressed',unread===0?'true':'false');
+  }
+}
+document.getElementById('markNotifications')?.addEventListener('click',()=>{
+  const ids=[...document.querySelectorAll('.notification-item[data-notification-id]')].map(item=>item.dataset.notificationId);
+  try{localStorage.setItem(GHOST_READ_NOTIFICATIONS_KEY,JSON.stringify(ids));}catch(e){}
+  renderNotifications();
+  demo('تم حفظ الإشعارات كمقروءة على هذا الجهاز');
+});
+renderNotifications();
+
+document.getElementById('previewAnnouncement').addEventListener('click',()=>{const v=document.getElementById('adminAnnouncement').value.trim();document.getElementById('announcementPreview').textContent=v?'📣 معاينة الإعلان: '+v:'اكتب نص الإعلان أولاً';});
+
+
+// لوحة الإنجازات والتحديات: تعمل محلياً على الجهاز الحالي.
+const GHOST_PROFILE_KEY='ghostTeamPlayerName';
+const GHOST_DUEL_KEY='ghostTeamDuelScores';
+try{ghostPlayerName=localStorage.getItem(GHOST_PROFILE_KEY)||'';}catch(e){}
+const profileInput=document.getElementById('ghostPlayerName');
+if(profileInput) profileInput.value=ghostPlayerName;
+const GHOST_PHOTO_KEY='ghostTeamPlayerPhoto';
+const GHOST_AVATAR_ICON_KEY='ghostTeamPlayerAvatarIcon';
+let selectedPlayerAvatar='👤';
+try{selectedPlayerAvatar=localStorage.getItem(GHOST_AVATAR_ICON_KEY)||'👤';}catch(e){}
+const photoInput=document.getElementById('ghostPlayerPhoto');
+const photoPreview=document.getElementById('ghostPlayerAvatar');
+const photoFallback=document.getElementById('ghostPlayerAvatarFallback');
+function showPlayerPhoto(src){
+  if(!photoPreview||!photoFallback)return;
+  if(src){photoPreview.src=src;photoPreview.hidden=false;photoFallback.hidden=true;}
+  else{photoPreview.removeAttribute('src');photoPreview.hidden=true;photoFallback.hidden=false;photoFallback.textContent=selectedPlayerAvatar;}
+}
+try{showPlayerPhoto(localStorage.getItem(GHOST_PHOTO_KEY)||'');}catch(e){}
+function markAvatarChoice(){document.querySelectorAll('.player-avatar-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.avatar===selectedPlayerAvatar));}
+markAvatarChoice();
+document.getElementById('ghostAvatarChoices')?.addEventListener('click',e=>{const btn=e.target.closest('[data-avatar]');if(!btn)return;selectedPlayerAvatar=btn.dataset.avatar;try{localStorage.setItem(GHOST_AVATAR_ICON_KEY,selectedPlayerAvatar);localStorage.removeItem(GHOST_PHOTO_KEY);}catch(err){}showPlayerPhoto('');markAvatarChoice();demo('تم اختيار صورة اللاعب');});
+photoInput?.addEventListener('change',()=>{
+  const file=photoInput.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){demo('اختر ملف صورة صحيحاً');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');const max=320;
+      const scale=Math.min(1,max/Math.max(img.width,img.height));
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/jpeg',0.78);
+      try{localStorage.setItem(GHOST_PHOTO_KEY,data);showPlayerPhoto(data);document.querySelectorAll('.player-avatar-choice').forEach(btn=>btn.classList.remove('active'));demo('تم تحديث الصورة الشخصية');}
+      catch(e){demo('الصورة كبيرة؛ اختر صورة أصغر');}
+    };
+    img.onerror=()=>demo('تعذر قراءة الصورة');
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+function safeText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
+function refreshGhostDashboard(){
+  const correct=completedQuizIds.length, wrong=penalizedQuizIds.length, total=correct+wrong;
+  const accuracy=total?Math.round(correct/total*100):0;
+  safeText('statCorrect',correct);safeText('statWrong',wrong);safeText('statAccuracy',accuracy+'%');
+  const bar=document.getElementById('ghostAccuracyBar');if(bar)bar.style.width=accuracy+'%';
+  const badges=[
+    {name:'🌱 بداية الرحلة',ok:correct>=1},{name:'🎯 خمس إجابات صحيحة',ok:correct>=5},
+    {name:'🧠 خبير الأسئلة',ok:correct>=20},{name:'👑 أسطورة الأكاديمية',ok:correct>=50},
+    {name:'🛡️ مثابر',ok:wrong>=3}
+  ];
+  const badgeBox=document.getElementById('ghostBadges');
+  if(badgeBox){badgeBox.replaceChildren();badges.forEach(b=>{const el=document.createElement('span');el.className='ghost-badge'+(b.ok?'':' locked');el.textContent=(b.ok?'✓ ':'🔒 ')+b.name;badgeBox.append(el);});}
+  const rank=document.getElementById('leaderboard');
+  const weekly=document.getElementById('weeklyLeaderboard');
+  const name=ghostPlayerName||'لاعب الشبح';
+  const line=(ghostPoints>0?`⭐ ${name} — ${ghostPoints} نقطة`: 'ابدأ التحديات لتظهر نتيجتك هنا.');
+  [rank,weekly].forEach((list)=>{if(list){list.replaceChildren();const li=document.createElement('li');li.textContent=line;list.append(li);}});
+}
+document.getElementById('saveGhostProfile')?.addEventListener('click',()=>{
+  const value=(profileInput?.value||'').trim().slice(0,24);
+  if(!value){demo('اكتب اسماً أولاً');return;}
+  ghostPlayerName=value;try{localStorage.setItem(GHOST_PROFILE_KEY,value);}catch(e){}
+  refreshGhostDashboard();demo('تم حفظ اسم اللاعب على هذا الجهاز');
+});
+
+// سؤال اليوم ثابت طوال اليوم، ويتبدل تلقائياً عند تغير التاريخ.
+const nowLocal=new Date();
+const dayKey=[nowLocal.getFullYear(),String(nowLocal.getMonth()+1).padStart(2,'0'),String(nowLocal.getDate()).padStart(2,'0')].join('-');
+const dailyQuestion=ghostQuizzes[(Math.floor(Date.now()/86400000))%ghostQuizzes.length];
+safeText('dailyChallengeText',dailyQuestion.question);
+function updateDailyStatus(){
+  let done='';try{done=localStorage.getItem('ghostTeamDailyDone')||'';}catch(e){}
+  safeText('dailyChallengeStatus',done===dayKey?'✅ أكملت تحدي اليوم':'🎯 جاهز للتحدي');
+  const b=document.getElementById('startDailyChallenge');if(b)b.disabled=done===dayKey;
+}
+document.getElementById('startDailyChallenge')?.addEventListener('click',()=>{
+  let done='';try{done=localStorage.getItem('ghostTeamDailyDone')||'';}catch(e){}
+  if(done===dayKey){demo('أكملت تحدي اليوم بالفعل');return;}
+  quizPool=[dailyQuestion];quizIndex=0;renderGhostQuiz();
+  document.getElementById('academy')?.scrollIntoView({behavior:'smooth',block:'start'});
+  quizFeedback.textContent='تحدي اليوم: أجب لتحصل على 5 نقاط، والخطأ يخصم نقطتين.';
+});
+// تسجيل إكمال سؤال اليوم عند نجاحه من مسار الأكاديمية.
+const originalAwardQuizPoints=awardQuizPoints;
+awardQuizPoints=function(quizId){
+  const result=originalAwardQuizPoints(quizId);
+  if(quizId===dailyQuestion.id){try{localStorage.setItem('ghostTeamDailyDone',dayKey);}catch(e){}updateDailyStatus();}
+  return result;
+};
+
+// تحدي لاعبين بالتناوب مع مؤقت وانتقال تلقائي عند انتهاء الوقت.
+const DUEL_SECONDS=15;
+let duel={index:0,turn:0,scores:[0,0],active:false,used:[],passCount:0,seconds:DUEL_SECONDS,timer:null,advance:null,order:[]};
+const duelQ=[...ghostQuizzes].sort((a,b)=>a.id.localeCompare(b.id));
+function duelNames(){return [document.getElementById('duelName1')?.value.trim()||'اللاعب الأول',document.getElementById('duelName2')?.value.trim()||'اللاعب الثاني'];}
+function stopDuelClocks(){if(duel.timer){clearInterval(duel.timer);duel.timer=null;}if(duel.advance){clearTimeout(duel.advance);duel.advance=null;}}
+function shuffleDuelQuestions(){duel.order=duelQ.map((_,i)=>i);for(let i=duel.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[duel.order[i],duel.order[j]]=[duel.order[j],duel.order[i]];}duel.index=0;duel.used=[];}
+function currentDuelQuestion(){if(!duel.order.length)shuffleDuelQuestions();return duelQ[duel.order[duel.index%duel.order.length]];}
+function updateDuelTimer(){safeText('duelTimer',`⏱️ الزمن المتبقي: ${duel.seconds} ثانية`);}
+function startDuelClock(){if(duel.timer)clearInterval(duel.timer);duel.seconds=DUEL_SECONDS;updateDuelTimer();duel.timer=setInterval(()=>{duel.seconds--;updateDuelTimer();if(duel.seconds<=0){clearInterval(duel.timer);duel.timer=null;duelTimeout();}},1000);}
+function advanceDuelQuestion(){stopDuelClocks();duel.index++;duel.passCount=0;if(duel.index>=duel.order.length)shuffleDuelQuestions();renderDuel();if(duel.active)startDuelClock();}
+function duelTimeout(){if(!duel.active)return;const names=duelNames();if(duel.passCount===0){duel.passCount=1;duel.turn=1-duel.turn;safeText('duelTurn',`انتهى الوقت! السؤال ينتقل إلى ${names[duel.turn]} — عندك ${DUEL_SECONDS} ثانية.`);const box=document.getElementById('duelOptions');box?.querySelectorAll('button').forEach(b=>b.disabled=false);startDuelClock();return;}
+  safeText('duelTurn','انتهى وقت اللاعبين، ننتقل للسؤال التالي.');const box=document.getElementById('duelOptions');box?.querySelectorAll('button').forEach(b=>b.disabled=true);duel.advance=setTimeout(()=>advanceDuelQuestion(),900);
+}
+function renderDuel(){
+  const q=currentDuelQuestion(),names=duelNames();safeText('duelQuestion',q.question);
+  safeText('duelTurn',duel.active?`دور ${names[duel.turn]} — اختر إجابتك`:'اضغط بدء التحدي للعب');
+  safeText('duelScore',`${names[0]}: ${duel.scores[0]} — ${names[1]}: ${duel.scores[1]}`);
+  const box=document.getElementById('duelOptions');if(!box)return;box.replaceChildren();
+  q.options.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=opt;b.disabled=!duel.active;b.addEventListener('click',()=>{
+    if(!duel.active||duel.used.includes(q.id))return;stopDuelClocks();duel.used.push(q.id);
+    if(i===q.correct){duel.scores[duel.turn]++;demo('إجابة صحيحة! نقطة لـ '+names[duel.turn]);}
+    else demo('إجابة غير صحيحة. الإجابة الصحيحة: '+q.options[q.correct]);
+    safeText('duelScore',`${names[0]}: ${duel.scores[0]} — ${names[1]}: ${duel.scores[1]}`);
+    box.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q.correct)x.style.borderColor='#27ff70';else if(j===i)x.style.borderColor='#ff7777';});
+    duel.turn=1-duel.turn;safeText('duelTurn',`أحسنت! الدور القادم لـ ${names[duel.turn]} — السؤال التالي بعد لحظة.`);safeText('duelTimer','⏱️ استعد للسؤال التالي');duel.advance=setTimeout(()=>advanceDuelQuestion(),1100);
+  });box.append(b);});
+}
+document.getElementById('startDuel')?.addEventListener('click',()=>{
+  if(!duel.active){duel.active=true;shuffleDuelQuestions();renderDuel();startDuelClock();return;}
+  if(duel.advance){clearTimeout(duel.advance);duel.advance=null;advanceDuelQuestion();}
+});
+document.getElementById('resetDuel')?.addEventListener('click',()=>{stopDuelClocks();duel={index:0,turn:0,scores:[0,0],active:false,used:[],passCount:0,seconds:DUEL_SECONDS,timer:null,advance:null,order:[]};renderDuel();updateDuelTimer();});
+document.getElementById('duelName1')?.addEventListener('input',()=>{if(!duel.active)renderDuel();});
+document.getElementById('duelName2')?.addEventListener('input',()=>{if(!duel.active)renderDuel();});
+renderDuel();updateDailyStatus();refreshGhostDashboard();
+
+</script>
+
+<script>
+/* التنقل بين الأقسام: كل أيقونة تفتح محتواها وحده */
+(function(){
+  const main=document.querySelector('main');
+  if(!main) return;
+  document.body.classList.add('icon-app');
+  const homeNodes=['home'];
+  const launchers=document.querySelector('.quick-icons');
+  if(!launchers) return;
+
+  const allTargets=['talk','members','events','security','services','leadership','support',
+    'notes','opinions','hall-of-fame','academy','notifications','admin-preview',
+    'ghost-profile','ghost-daily','ghost-progress','ghost-duel','ghost-weekly','auth-gate','create-account','login-page'];
+
+  function clearViews(){
+    document.querySelectorAll('.page-view').forEach(v=>{
+      const placeholder=v._placeholder;
+      const source=[...v.children].find(el=>el!==v.querySelector('.page-back') && !el.classList.contains('page-heading'));
+      if(placeholder && source) placeholder.parentNode.replaceChild(source,placeholder);
+      v.remove();
+    });
+    document.querySelectorAll('.quick-icon').forEach(a=>a.classList.remove('active'));
+    document.body.classList.remove('page-open');
+  }
+  const MEMBER_KEY='ghostTeamMember';
+  let isMember=false;try{isMember=localStorage.getItem(MEMBER_KEY)==='1';}catch(e){}
+  const gateOpen=['auth-gate','create-account','login-page'];
+  function showHome(){
+    if(!isMember){openTarget('auth-gate',false);return;}
+    clearViews();
+    document.body.classList.add('icon-app');
+    try{window.scrollTo({top:0,behavior:'auto'});}catch(e){}
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  }
+  function openTarget(id, updateHash=true){
+    if(!isMember && !gateOpen.includes(id)) id='create-account';
+    if(id==='home'){showHome();return;}
+    const target=document.getElementById(id);
+    if(!target) return;
+    clearViews();
+    let source=target;
+    // If a target is a heading inside a larger panel, show that panel only.
+    if(id==='members') source=target.closest('.panel')||target;
+    if(id==='events') source=target.closest('.panel')||target;
+    // Individual cards are extracted from their grids so no unrelated content appears.
+    const parent=source.parentElement;
+    const view=document.createElement('section');
+    view.className='page-view';
+    view.dataset.pageView='1';
+    view.dataset.id=id;
+    const placeholder=document.createComment('مكان القسم الأصلي');
+    source.parentNode.insertBefore(placeholder,source);
+    view._placeholder=placeholder;
+    const back=document.createElement('button');
+    back.className='page-back';back.type='button';back.textContent='← العودة للأيقونات';
+    back.addEventListener('click',showHome);
+    view.append(back);
+    const heading=document.createElement('h2');
+    heading.className='page-heading';
+    heading.textContent=source.dataset.title || source.querySelector('h3')?.textContent || source.querySelector('h4')?.textContent || 'قسم تيم الشبح';
+    view.append(heading);
+    // Temporarily move the original element; its event handlers and state remain intact.
+    view.append(source);
+    main.append(view);
+    document.body.classList.add('page-open');
+    const launcher=launchers.querySelector('a[href="#'+id+'"]');
+    launcher?.classList.add('active');
+    if(updateHash){try{history.pushState({ghostPage:id},'', '#'+id);}catch(e){}}
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+
+  launchers.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute('href').slice(1);
+    if(!allTargets.includes(id))return;
+    e.preventDefault();openTarget(id);
+  });
+  document.querySelectorAll('#nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href').slice(1);
+      if(id==='home'){e.preventDefault();showHome();document.querySelector('#nav')?.classList.remove('open');return;}
+      if(allTargets.includes(id)){e.preventDefault();openTarget(id);document.querySelector('#nav')?.classList.remove('open');}
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    if(a.closest('.quick-icons')||a.closest('#nav'))return;
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href').slice(1);
+      if(allTargets.includes(id)){e.preventDefault();openTarget(id);}
+    });
+  });
+  window.addEventListener('popstate',()=>{
+    const id=location.hash.slice(1);
+    if(allTargets.includes(id))openTarget(id,false);else showHome();
+  });
+  window.ghostOpenPage=openTarget;
+  window.ghostUnlock=function(name){
+    isMember=true;
+    try{localStorage.setItem(MEMBER_KEY,'1');if(name)localStorage.setItem('ghostTeamMemberName',String(name).slice(0,24));}catch(e){}
+    document.body.classList.remove('gated');
+    showHome();
+    updateSessionControls();
+  };
+  function updateSessionControls(){
+    const actions=document.querySelector('.topbar .actions');
+    if(!actions)return;
+    if(isMember){
+      actions.innerHTML='<span style="color:#b9adc9;font-size:12px;margin-inline-end:8px">👤 '+(localStorage.getItem('ghostTeamMemberName')||'عضو')+'</span><button class="btn outline" type="button" id="ghostLogoutBtn">تسجيل الخروج</button>';
+      document.getElementById('ghostLogoutBtn')?.addEventListener('click',window.ghostLogout);
+    }else{
+      actions.innerHTML=`<button class="btn outline" type="button" onclick="ghostOpenPage('login-page')">🔐 دخول</button><button class="btn" type="button" onclick="ghostOpenPage('create-account')">📝 إنشاء حساب</button>`;
+    }
+  }
+  window.ghostLogout=function(){
+    isMember=false;
+    try{localStorage.removeItem(MEMBER_KEY);localStorage.removeItem('ghostTeamMemberName');}catch(e){}
+    document.body.classList.add('gated');
+    updateSessionControls();
+    openTarget('login-page',false);
+  };
+  if(!isMember) document.body.classList.add('gated');
+  updateSessionControls();
+  // Start on the icon dashboard rather than showing posts or long content on the homepage.
+  if(isMember && location.hash && allTargets.includes(location.hash.slice(1))) openTarget(location.hash.slice(1),false);
+  else showHome();
+})();
+</script>
+
+
+<script>
+(function(){
+  const form=document.getElementById('ghostRegisterForm');
+  if(!form)return;
+  const USERS_KEY='ghostTeamAccountsV1';
+  const readUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY)||'[]')}catch(e){return []}};
+  const hashPassword=async value=>{
+    if(!window.crypto?.subtle) throw new Error('المتصفح لا يدعم تشفير كلمة المرور. افتح الموقع عبر اتصال آمن HTTPS.');
+    const bytes=new TextEncoder().encode(value);
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  };
+  async function handleRegister(){
+    const feedback=document.getElementById('registerFeedback');
+    const button=document.getElementById('registerBtn');
+    const el=n=>form.elements[n];
+    const fail=(msg,field)=>{
+      feedback.textContent=msg;feedback.style.color='#ff9b9b';
+      try{feedback.scrollIntoView({block:'center'});field&&field.focus();}catch(e){}
+    };
+    const phone=el('phone').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const username=el('username').value.trim();
+    const email=el('email').value.trim().toLowerCase();
+    const password=el('password').value;
+    const confirm=el('confirmPassword').value;
+    if(username.length<3) return fail('اسم المستخدم يجب أن يكون 3 أحرف على الأقل.',el('username'));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('اكتب بريداً إلكترونياً صحيحاً.',el('email'));
+    if(!/^[+0-9() -]{8,20}$/.test(phone)||phone.replace(/\D/g,'').length<8) return fail('اكتب رقم هاتف صحيحاً (8 أرقام على الأقل).',el('phone'));
+    if(!el('level').value) return fail('اختر مستواك التقني.',el('level'));
+    if(password.length<8) return fail('كلمة المرور يجب أن تكون 8 أحرف على الأقل.',el('password'));
+    if(password!==confirm) return fail('كلمتا المرور غير متطابقتين.',el('confirmPassword'));
+    if(!el('terms').checked) return fail('وافق على قوانين المجتمع لإكمال التسجيل.',el('terms'));
+    const users=readUsers();
+    if(users.some(u=>u.email===email)) return fail('هذا البريد مسجل من قبل. سجّل الدخول بدلاً من إنشاء حساب جديد.',el('email'));
+    if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())) return fail('اسم المستخدم مستخدم بالفعل، اختر اسماً آخر.',el('username'));
+    button.disabled=true;button.textContent='جارٍ إنشاء الحساب…';
+    try{
+      const passwordHash=await hashPassword(password);
+      users.push({username,email,phone,level:el('level').value,passwordHash,createdAt:new Date().toISOString()});
+      localStorage.setItem(USERS_KEY,JSON.stringify(users));
+      form.reset();
+      feedback.textContent='تم إنشاء حسابك بنجاح. أهلاً بك في تيم الشبح!';feedback.style.color='#9cffbd';
+      if(window.ghostUnlock) window.ghostUnlock(username);
+    }catch(error){fail(error.message||'تعذر حفظ الحساب على هذا الجهاز.');}
+    finally{button.disabled=false;button.textContent='إنشاء الحساب ←';}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();handleRegister();});
+  document.getElementById('registerBtn').addEventListener('click',handleRegister);
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();handleRegister();}});
+})();
+</script>
+
+<script>
+(function(){
+  const form=document.getElementById('ghostLoginForm');
+  if(!form)return;
+  const USERS_KEY='ghostTeamAccountsV1';
+  const hashPassword=async value=>{
+    if(!window.crypto?.subtle) throw new Error('المتصفح لا يدعم التحقق الآمن. افتح الموقع عبر HTTPS.');
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+    return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  };
+  async function handleLogin(){
+    const fb=document.getElementById('loginFeedback');
+    const button=document.getElementById('loginBtn');
+    const id=form.elements.identifier.value.trim().toLowerCase();
+    const pw=form.elements.password.value;
+    if(!id||!pw){fb.textContent='أدخل اسم المستخدم أو البريد وكلمة المرور.';fb.style.color='#ff9b9b';(id?form.elements.password:form.elements.identifier).focus();return;}
+    button.disabled=true;button.textContent='جارٍ التحقق…';
+    try{
+      const users=JSON.parse(localStorage.getItem(USERS_KEY)||'[]');
+      const user=users.find(u=>u.email===id||u.username.toLowerCase()===id);
+      const supplied=await hashPassword(pw);
+      if(!user||user.passwordHash!==supplied){fb.textContent='بيانات الدخول غير صحيحة، أو لا يوجد حساب بهذا الاسم. أنشئ حساباً أولاً.';fb.style.color='#ff9b9b';return;}
+      fb.textContent='تم تسجيل الدخول بنجاح. أهلاً بعودتك!';fb.style.color='#9cffbd';form.reset();
+      if(window.ghostUnlock) window.ghostUnlock(user.username);
+    }catch(error){fb.textContent=error.message||'تعذر قراءة الحسابات المحفوظة على هذا الجهاز.';fb.style.color='#ff9b9b';}
+    finally{button.disabled=false;button.textContent='دخول ←';}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();handleLogin();});
+  document.getElementById('loginBtn').addEventListener('click',handleLogin);
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();handleLogin();}});
+})();
+</script>
+
+</body>
+</html>
